@@ -12,6 +12,10 @@ Static landing page for `diary.horatio.cn`, the download entry for the 热量日
 
 The workflow confirms the target directory over ssh before rsync and uses `ci/deploy-managed.sh` with `ci/deploy-exclude.txt`; no test or build gate runs before deploy.
 
+## 图标
+- 三套：根目录（本站）与 `apps/calorie|expense/`；源是 `index.html` 的 `<symbol>`，由 `/home/Horatio/brand-icons/build.mjs` 生成。
+- 卡片用 `.app-ico`、页头用 `.mark`，阴影走 `--mark-shadow` / `--mark-shadow-sm`。
+
 ## Context loading
 
 | Task | Read |
