@@ -8,16 +8,17 @@
 <meta name="color-scheme" content="light dark">
 <!--
   图标取自开源图标库 lucide（ISC 许可，https://lucide.dev/license）的官方 SVG，内联改写；
-  全站图标（顶栏标识 / favicon / apple-touch-icon / 卡片 App 图标）同一套几何：squircle 超椭圆底（|x|⁵+|y|⁵=1，
+  全站图标（顶栏标识 / 标签页 / apple-touch-icon / 卡片 App 图标）同一套几何：squircle 超椭圆底（|x|⁵+|y|⁵=1，
   108 视口 8% 留白）叠蓝渐变 + 白色 lucide 字形，字形按视觉面积配平：notebook 60×60、flame/receipt 68×68，均居中；
   apple-touch-icon 为 iOS 要求的满幅不透明底（圆角由系统自裁），字形按遮罩后的比例放大到 120/180。
   渐变与两 App 启动图标 ic_launcher_background 同源（ARGB #FF4D95FF→#FF2B6DE8，
   展开即 #4495FF→#2B6DE8 竖直渐变），字形路径照抄两仓 ic_launcher_foreground.xml。
   本页无任何外部运行时依赖（无 CDN 脚本 / 外部字体 / 外部图片），字体走系统字体栈。
 -->
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
-<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="favicon.ico?v=3" sizes="32x32">
+<link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="icon-192.png?v=3" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <meta name="theme-color" content="#3482FF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <style>
@@ -389,7 +390,7 @@
        其中 flame 与 receipt 路径照抄两 App 仓库 ic_launcher_foreground.xml（同为 Lucide 24 视口）；
        sq-bg = squircle 超椭圆底（|x|⁵+|y|⁵=1，108 视口 8% 留白）叠两 App 启动图标同款竖直蓝渐变。
        notebook-pen 的视觉边界比 flame/receipt 更满（20×20 vs 14×19 / 16×20），同方框会显大；
-       按视觉面积配平后 notebook 用 60×60（x/y=24），favicon.svg 同视口同方框，四处观感一致。
+       按视觉面积配平后 notebook 用 60×60（x/y=24），icon.svg 同视口同方框，四处观感一致。
        容器用零尺寸定位而非 display:none：渐变等 paint server 不能从 display:none 子树解析 -->
   <svg style="position:absolute; width:0; height:0; overflow:hidden" aria-hidden="true">
     <defs>
@@ -429,10 +430,7 @@
 
   <header>
     <h1 class="wrap brand">
-      <svg class="mark" width="32" height="32" viewBox="0 0 108 108" aria-hidden="true">
-        <use href="#sq-bg"/>
-        <use href="#i-notebook" x="24" y="24" width="60" height="60"/>
-      </svg>
+      <img class="mark" src="icon.svg?v=3" width="32" height="32" alt="">
       日记系列
     </h1>
   </header>
@@ -446,8 +444,8 @@
 
     <section class="cards">
       <!-- 无 JS 时的静态兜底：至少能看到两个应用名与介绍；JS 加载后由 cardHTML() 整体替换 -->
-      <article class="card cal"><div class="card-head"><div class="card-head-text"><h2>热量日记</h2><p class="card-desc">记录饮食、体重与喝水，查看每日预算与周报</p></div></div></article>
-      <article class="card exp"><div class="card-head"><div class="card-head-text"><h2>开支日记</h2><p class="card-desc">记录每笔收支、分类与预算，查看统计与周报</p></div></div></article>
+      <article class="card cal"><div class="card-head"><img class="app-ico" src="/apps/calorie/icon.svg?v=3" width="64" height="64" alt=""><div class="card-head-text"><h2>热量日记</h2><p class="card-desc">记录饮食、体重与喝水，查看每日预算与周报</p></div></div></article>
+      <article class="card exp"><div class="card-head"><img class="app-ico" src="/apps/expense/icon.svg?v=3" width="64" height="64" alt=""><div class="card-head-text"><h2>开支日记</h2><p class="card-desc">记录每笔收支、分类与预算，查看统计与周报</p></div></div></article>
     </section>
   </main>
 
@@ -535,14 +533,14 @@
       {
         cls: 'cal',
         dir: 'CalorieDiary',
-        ico: '<use href="#sq-bg"/><use href="#i-flame" x="20" y="20" width="68" height="68"/>',
+        ico: '/apps/calorie/icon.svg?v=3',
         name: '热量日记',
         desc: '记录饮食、体重与喝水，查看每日预算与周报'
       },
       {
         cls: 'exp',
         dir: 'ExpenseDiary',
-        ico: '<use href="#sq-bg"/><use href="#i-receipt" x="20" y="20" width="68" height="68"/>',
+        ico: '/apps/expense/icon.svg?v=3',
         name: '开支日记',
         desc: '记录每笔收支、分类与预算，查看统计与周报'
       }
@@ -552,7 +550,7 @@
       var p = app.cls;
       return '<article class="card ' + p + '" data-app="' + app.dir + '">' +
         '<div class="card-head">' +
-          '<svg class="app-ico" width="64" height="64" viewBox="0 0 108 108" aria-hidden="true">' + app.ico + '</svg>' +
+          '<img class="app-ico" src="' + app.ico + '" width="64" height="64" alt="">' +
           '<div class="card-head-text">' +
             '<h2>' + app.name + '</h2>' +
             '<p class="card-desc">' + app.desc + '</p>' +
