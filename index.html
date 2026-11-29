@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>下载热量日记与开支日记</title>
-<meta name="description" content="下载热量日记与开支日记 Android 版安装包">
+<meta name="description" content="热量日记与开支日记的 Android 安装包，含版本号、大小与更新说明">
 <meta name="color-scheme" content="light dark">
 <!--
   图标取自开源图标库 lucide（ISC 许可，https://lucide.dev/license）的官方 SVG，内联改写；
-  全站图标（顶栏标识 / 标签页 / apple-touch-icon / 卡片 App 图标）同一套几何：squircle 超椭圆底（|x|⁵+|y|⁵=1，
-  108 视口 8% 留白）叠蓝渐变 + 白色 lucide 字形，字形按视觉面积配平：notebook 60×60、flame/receipt 68×68，均居中；
-  apple-touch-icon 为 iOS 要求的满幅不透明底（圆角由系统自裁），字形按遮罩后的比例放大到 120/180。
-  渐变与两 App 启动图标 ic_launcher_background 同源（ARGB #FF4D95FF→#FF2B6DE8，
-  展开即 #4495FF→#2B6DE8 竖直渐变），字形路径照抄两仓 ic_launcher_foreground.xml。
+  全站图标（顶栏标识 / 标签页 / apple-touch-icon / 卡片 App 图标）同一套几何：Apple 图标网格的 824/1024
+  本体（108 视口 86.906、圆角 19.557 连续曲线）叠蓝渐变 + 白色 lucide 字形，字形框占本体 67%
+  （热量日记按光学修正 1.12，火焰与收据同高）；
+  apple-touch-icon 为满幅不透明底（圆角由系统自裁），字形按遮罩后的比例同步放大。
+  渐变与两 App 启动图标 ic_launcher_background 同源（#4495FF→#2B6DE8 竖直渐变），
+  字形路径照抄两仓 ic_launcher_foreground.xml。
   本页无任何外部运行时依赖（无 CDN 脚本 / 外部字体 / 外部图片），字体走系统字体栈。
 -->
 <link rel="icon" href="favicon.ico?v=4" sizes="32x32">
 <link rel="icon" href="icons/icon.svg?v=4" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <meta name="theme-color" content="#3482FF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <style>
@@ -440,13 +441,13 @@
   <main class="wrap">
     <section class="intro">
       <noscript>
-        <p class="noscript-note">未启用 JavaScript，无法探测下载通道，下载按钮不可用。启用后请刷新页面。</p>
+        <p class="noscript-note">未启用 JavaScript，无法探测下载通道。启用后刷新页面。</p>
       </noscript>
     </section>
 
     <section class="cards">
       <!-- 无 JS 时的静态兜底：至少能看到两个应用名与介绍；JS 加载后由 cardHTML() 整体替换 -->
-      <article class="card cal"><div class="card-head"><img class="app-ico" src="/apps/calorie/icons/icon.svg?v=4" width="64" height="64" alt=""><div class="card-head-text"><h2>热量日记</h2><p class="card-desc">记录饮食、体重与喝水，查看每日预算与周报</p></div></div></article>
+      <article class="card cal"><div class="card-head"><img class="app-ico" src="/apps/calorie/icons/icon.svg?v=5" width="64" height="64" alt=""><div class="card-head-text"><h2>热量日记</h2><p class="card-desc">记录饮食、体重与喝水，查看每日预算与周报</p></div></div></article>
       <article class="card exp"><div class="card-head"><img class="app-ico" src="/apps/expense/icons/icon.svg?v=4" width="64" height="64" alt=""><div class="card-head-text"><h2>开支日记</h2><p class="card-desc">记录每笔收支、分类与预算，查看统计与周报</p></div></div></article>
     </section>
   </main>
@@ -535,7 +536,7 @@
       {
         cls: 'cal',
         dir: 'CalorieDiary',
-        ico: '/apps/calorie/icons/icon.svg?v=4',
+        ico: '/apps/calorie/icons/icon.svg?v=5',
         name: '热量日记',
         desc: '记录饮食、体重与喝水，查看每日预算与周报'
       },
@@ -789,7 +790,7 @@
         btnLabel.textContent = '暂无版本';
         if (s.status === 'error') {
           // 存储抖动造成的瞬时失败不该粘死：给一个就地重试入口
-          note.textContent = '版本信息获取失败，请稍后重试';
+          note.textContent = '版本信息获取失败';
           note.appendChild(document.createTextNode(' '));
           var retry = document.createElement('button');
           retry.type = 'button';
