@@ -75,7 +75,8 @@
     /* 高度 / 骨架 / 玻璃 */
     --shadow-1: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .06);
     --shadow-2: 0 2px 6px rgba(0, 0, 0, .06), 0 16px 36px rgba(0, 0, 0, .1);
-    --ico-shadow: drop-shadow(0 8px 16px rgba(43, 109, 232, .22));
+    /* 品牌标记统一投影：中性色、很淡，只负责在白底上描出边界（与 Auth / 邮件同值） */
+    --mark-shadow: drop-shadow(0 1px 1px rgb(15 23 42 / .18)) drop-shadow(0 3px 6px rgb(15 23 42 / .12));
     --shimmer: rgba(255, 255, 255, .85);
     --fade: rgba(0, 0, 0, .16);
     --glass-bg: rgba(247, 247, 247, .72);
@@ -103,7 +104,6 @@
       --fade: rgba(255, 255, 255, .3);
       --shadow-1: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px rgba(0, 0, 0, .45);
       --shadow-2: 0 2px 6px rgba(0, 0, 0, .55), 0 16px 36px rgba(0, 0, 0, .5);
-      --ico-shadow: drop-shadow(0 8px 18px rgba(43, 109, 232, .4));
       --glass-bg: rgba(0, 0, 0, .6);
       --glass-card-bg: rgba(36, 36, 36, .82);
     }
@@ -133,6 +133,7 @@
 
   /* 图标（lucide 内联）：默认 1em，随文字对齐，颜色继承 currentColor */
   .ico { width: 1em; height: 1em; flex: none; vertical-align: -.125em; }
+  .app-ico { filter: var(--mark-shadow); }
 
   /* 吸顶栏避让：锚点、键盘焦点与 scrollIntoView 都落在顶栏下方（含刘海安全区） */
   html { scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top) + var(--anchor-gap)); }
@@ -160,7 +161,7 @@
     font-size: 15px; font-weight: 600; letter-spacing: -.01em;
   }
   /* 顶栏标识与卡片图标同一套配比：squircle 渐变底 + 白色字形，故取白色前景 */
-  .brand .mark { flex: none; color: #fff; }
+  .brand .mark { flex: none; color: #fff; filter: var(--mark-shadow); }
 
   /* 引言区仅承载 noscript 提示，不占版面 */
   .intro { padding: 0; }
@@ -176,7 +177,7 @@
     display: grid; grid-template-columns: 1fr; gap: var(--sp-4);
     /* 顶栏与首卡之间留光学间距，窄屏不再粘在一起 */
     padding-top: clamp(var(--sp-4), 4vw, var(--sp-7));
-    padding-bottom: clamp(var(--sp-10), 7vw, var(--sp-18));
+    padding-bottom: calc(clamp(var(--sp-10), 7vw, var(--sp-18)) + env(safe-area-inset-bottom));
   }
   @media (min-width: 768px) { .cards { grid-template-columns: 1fr 1fr; gap: var(--sp-6); } }
 
@@ -201,7 +202,7 @@
   /* 卡片头：squircle App 图标（108 视口、8% 留白 → 可视 56~64px，连续曲率由内联 SVG 保证）
      文字列在图标右侧：应用名 title2 / 事实性介绍 body2，二者始终可见、不依赖 hover 或展开 */
   .card-head { display: flex; align-items: center; gap: var(--sp-4); }
-  .card-head .app-ico { flex: none; width: 64px; height: 64px; color: #fff; filter: var(--ico-shadow); }
+  .card-head .app-ico { flex: none; width: 64px; height: 64px; color: #fff; filter: var(--mark-shadow); }
   @media (min-width: 768px) { .card-head .app-ico { width: 72px; height: 72px; } }
   .card-head-text { min-width: 0; display: grid; gap: var(--sp-1); }
   .card-head h2 {
@@ -354,14 +355,6 @@
     outline: 2px solid var(--primary); outline-offset: 2px;
   }
 
-  /* 页脚：仅版权一行 */
-  footer {
-    margin-top: auto; border-top: 1px solid var(--line);
-    padding-top: var(--sp-5);
-    padding-bottom: calc(var(--sp-6) + env(safe-area-inset-bottom));
-  }
-  footer p { color: var(--ink-2); font-size: var(--fs-footnote); }
-
   /* reduced-motion：所有时长归零，含伪元素骨架动画；JS 微交互亦按 motionOK 跳过 */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -457,12 +450,6 @@
       <article class="card exp"><div class="card-head"><div class="card-head-text"><h2>开支日记</h2><p class="card-desc">记录每笔收支、分类与预算，查看统计与周报</p></div></div></article>
     </section>
   </main>
-
-  <footer>
-    <div class="wrap">
-      <p>© 2026 屑涵</p>
-    </div>
-  </footer>
 
   <script>
   // 下载通道探测：OpenList 的裸 GET 一律返回 SPA 壳，读文件必须走 /api/fs/get 换 raw_url。
