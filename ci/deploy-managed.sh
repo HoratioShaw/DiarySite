@@ -1,20 +1,18 @@
 #!/usr/bin/env bash
-# Manifest-managed deploy: push only the files this run deploys, and delete
-# only files that an earlier run deployed and this one no longer includes.
-# Server-side data that never entered the manifest (uploads, panels, certs,
-# runtime state) is never touched. The manifest lives in the remote user's
-# home, never inside the web root, so no VCS metadata reaches production.
+# Manifest 托管部署：只推本次实际要部署的文件，只删上次部署过、本次不再包含的文件。
+# 从未进入 manifest 的服务端数据（上传、面板、证书、运行状态）一律不碰。
+# manifest 放在远端用户主目录，不进 web 根，VCS 元数据不会到生产。
 #
-# Usage:
+# 用法：
 #   ci/deploy-managed.sh <source-dir> <exclude-file> [extra rsync flags...]
 #
-# Required env:
+# 必需环境变量：
 #   DEPLOY_HOST        user@host
-#   DEPLOY_DEST        absolute remote web root
-#   DEPLOY_SSH_KEY     private key path
-# Optional env:
-#   DEPLOY_TRACKED=1   list files with `git ls-files` instead of walking the tree
-#   DEPLOY_PORT        SSH port (default 22)
+#   DEPLOY_DEST        远端 web 根的绝对路径
+#   DEPLOY_SSH_KEY     私钥路径
+# 可选环境变量：
+#   DEPLOY_TRACKED=1   用 `git ls-files` 列文件，不再遍历目录树
+#   DEPLOY_PORT        SSH 端口（默认 22）
 set -Eeuo pipefail
 shopt -s inherit_errexit
 
@@ -40,8 +38,8 @@ NEW="$TMP/new"
 OLD="$TMP/old"
 DEL="$TMP/deleted"
 
-# Shell-glob exclude patterns, one per line; `#` starts a comment.
-# A directory entry needs a trailing `/*` (e.g. `.git/*`).
+# Shell glob 排除模式，一行一个；`#` 起注释。
+# 目录条目要带尾部 `/*`（例如 `.git/*`）。
 mapfile -t PATTERNS < <(sed -e 's/[[:space:]]*#.*$//' -e '/^[[:space:]]*$/d' "$EXCL")
 
 is_excluded() {

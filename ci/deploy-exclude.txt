@@ -1,4 +1,4 @@
-# VCS metadata and repository-only files: never uploaded, never deleted
+# VCS 元数据与仓库专用文件：从不上传，从不删除。
 .git/*
 .github/*
 .gitignore
@@ -7,18 +7,18 @@
 AGENTS.md
 CLAUDE.md
 HANDOFF.md
-# Panel and server-managed files: never uploaded, never deleted
+# 面板 / 服务端托管文件：从不上传，从不删除。
 .user.ini
 .htaccess
 .well-known/*
-# Secrets and credentials — never let a local .env or key reach a web root.
+# 密钥与凭据：本地 .env 或私钥绝不能进 web 根。
 .env*
 *.key
 *.pem
 id_rsa*
 *.p12
 
-# Tooling and logs
+# 工具与日志。
 node_modules/*
 *.log
 README.md
