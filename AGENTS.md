@@ -1,16 +1,16 @@
 # AGENTS.md — DiarySite
 
-`diary.horatio.cn` 的静态落地页，也是热量日记 / 开支日记 Android 应用的下载入口。全站只有一个内联 CSS 的 `index.html`，没有构建步骤，也不引用外部运行时资源。推送 `main` 触发 `.github/workflows/deploy.yml`，按 manifest 管理的 rsync 同步到 `/www/wwwroot/diary.horatio.cn/`。
+`diary.horatio.cn` 的静态落地页，也是热量日记 / 开支日记 Android 应用的下载入口。全站只有一个内联 CSS 的 `index.html`，没有构建步骤，也不引用外部运行时资源。推送 `main` 触发 `GitHub Webhook (/hooks/DiarySite)`，按 manifest 管理的 rsync 同步到 `/www/wwwroot/diary.horatio.cn/`。
 
 ## 命令
 
 | 用途 | 命令 |
 | --- | --- |
 | 构建 / 测试 / lint | 无。单个静态 HTML，没有包管理或构建配置 |
-| 部署 | 推送 `main` 触发 `.github/workflows/deploy.yml`，或手动 `workflow_dispatch` |
+| 部署 | 推送 `main` 触发 `GitHub Webhook (/hooks/DiarySite)`，或手动 `手动重投递最近一次 delivery` |
 | 目标目录检查（workflow 内） | `ssh … 'ls -A /www/wwwroot/diary.horatio.cn'`，在 rsync 之前执行 |
 
-workflow 在 rsync 前通过 ssh 确认目标目录，调用 `ci/deploy-managed.sh` 并读取 `ci/deploy-exclude.txt`。部署前没有测试或构建门禁。
+workflow 在 rsync 前通过 ssh 确认目标目录，调用 `Deploy-DiarySite（服务器端）` 并读取 `Exclude-DiarySite（服务器端）`。部署前没有测试或构建门禁。
 
 ## 领域规则
 
@@ -24,7 +24,7 @@ workflow 在 rsync 前通过 ssh 确认目标目录，调用 `ci/deploy-managed.
 
 | 任务 | 读什么 |
 | --- | --- |
-| 部署行为与排除规则 | `.github/workflows/deploy.yml`、`ci/deploy-managed.sh`、`ci/deploy-exclude.txt` |
+| 部署行为与排除规则 | `GitHub Webhook (/hooks/DiarySite)`、`Deploy-DiarySite（服务器端）`、`Exclude-DiarySite（服务器端）` |
 | 页面文案与下载链接 | `index.html`、`README.md` |
 | 全局规则 | `~/.config/opencode/AGENTS.md` |
 
@@ -36,7 +36,7 @@ workflow 在 rsync 前通过 ssh 确认目标目录，调用 `ci/deploy-managed.
 
 ### 先问
 
-- 改 `.github/workflows/deploy.yml` 或 `ci/deploy-exclude.txt`，这两个文件决定生产环境保留或删除什么。
+- 改 `GitHub Webhook (/hooks/DiarySite)` 或 `Exclude-DiarySite（服务器端）`，这两个文件决定生产环境保留或删除什么。
 
 ### 禁止
 
@@ -47,4 +47,7 @@ workflow 在 rsync 前通过 ssh 确认目标目录，调用 `ci/deploy-managed.
 
 - 页面仍自包含：无 CDN 脚本、外部字体、外部图片。
 - 下载链接指向当前 beta / stable 通道。
-- 未获批准时 `deploy.yml` 与 `ci/deploy-exclude.txt` 保持未改动。
+- 未获批准时 `deploy.yml` 与 `Exclude-DiarySite（服务器端）` 保持未改动。
+
+## 部署（webhook）
+推送 `main` 由仓库 Webhook 通知生产服务器 `https://webhook.horatio.cn/hooks/DiarySite`，服务器端 `Deploy-DiarySite` 拉取当前 main 并按 `Exclude-DiarySite` 同步到 webroot。不再使用 self-hosted Actions 或 SSH Secrets；手动重部署可在 GitHub Webhook 的 Recent Deliveries 中 redeliver 最近一次 push，或推一个空提交。
