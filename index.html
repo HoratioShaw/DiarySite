@@ -76,7 +76,6 @@
 
     /* 高度 / 骨架 / 玻璃 */
     --shadow-1: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .06);
-    --shadow-2: 0 2px 6px rgba(0, 0, 0, .06), 0 16px 36px rgba(0, 0, 0, .1);
     /* 品牌标记统一投影：中性色、很淡，只负责在白底上描出边界（与 Auth / 邮件同值） */
     /* Apple 图标投影（三档，按显示尺寸；模仿 macOS 图标模板的 1% / 2–4.5% / 30%） */
     --mark-shadow-sm: drop-shadow(0 1px 2px rgb(0 0 0 / .3));
@@ -106,7 +105,6 @@
       --shimmer: rgba(255, 255, 255, .12);
       --fade: rgba(255, 255, 255, .3);
       --shadow-1: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px rgba(0, 0, 0, .45);
-      --shadow-2: 0 2px 6px rgba(0, 0, 0, .55), 0 16px 36px rgba(0, 0, 0, .5);
       --glass-bg: rgba(0, 0, 0, .7);
     }
   }
@@ -280,7 +278,7 @@
   .dl-note[hidden], .chip[hidden], .sz[hidden], .dl-row .with-ico[hidden], .dl-row[hidden], .log-card[hidden] { display: none; }
   .dl-note .retry-link {
     color: var(--link); background: none; border: 0; font: inherit; cursor: pointer;
-    display: inline-flex; align-items: center; min-height: 48px;
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px;
     padding: var(--sp-1) var(--sp-2);
     margin: calc(var(--sp-1) * -1) calc(var(--sp-2) * -1); border-radius: var(--r-8);
   }
@@ -364,7 +362,7 @@
     .btn.is-loading::after { animation: none !important; }
   }
 
-  /* 动效统一：入场/抬升/切换 160~300ms，克制 easing，单次不超过 400ms */
+  /* 动效统一：入场/切换 160~300ms，克制 easing，单次不超过 400ms */
   @keyframes fade-in-up {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
@@ -442,7 +440,7 @@
     <section class="cards">
       <!-- 无 JS 时的静态兜底：至少能看到两个应用名与介绍；JS 加载后由 cardHTML() 整体替换 -->
       <article class="card cal"><div class="card-head"><img class="app-ico" src="/apps/calorie/icons/icon.svg?v=13deffa6" width="64" height="64" alt=""><div class="card-head-text"><h2>热量日记</h2><p class="card-desc">记录饮食、体重与喝水，查看每日千卡预算与周报</p></div></div></article>
-      <article class="card exp"><div class="card-head"><img class="app-ico" src="/apps/expense/icons/icon.svg?v=345ffaf3" width="64" height="64" alt=""><div class="card-head-text"><h2>开支日记</h2><p class="card-desc">记录每笔收支与分类，查看预算、流水统计与周报</p></div></div></article>
+      <article class="card exp"><div class="card-head"><img class="app-ico" src="/apps/expense/icons/icon.svg?v=345ffaf3" width="64" height="64" alt=""><div class="card-head-text"><h2>开支日记</h2><p class="card-desc">记录每笔收支与分类，查看预算、流水、统计与周报</p></div></div></article>
     </section>
   </main>
 
@@ -539,7 +537,7 @@
         dir: 'ExpenseDiary',
         ico: '/apps/expense/icons/icon.svg?v=345ffaf3',
         name: '开支日记',
-        desc: '记录每笔收支与分类，查看预算、流水统计与周报'
+        desc: '记录每笔收支与分类，查看预算、流水、统计与周报'
       }
     ];
 

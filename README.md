@@ -4,7 +4,7 @@
 
 单页静态站点，提供 [热量日记](https://github.com/HoratioShaw/CalorieDiary) 与
 [开支日记](https://github.com/HoratioShaw/ExpenseDiary) 的安装包下载、版本号、大小与更新说明。
-页面只有 `index.html`，CSS 内联，无构建步骤和外部运行时依赖（无 CDN 脚本、外部字体或外部图片）。
+页面只有 `index.html`，CSS 内联，无构建步骤、无外部运行时依赖（无 CDN 脚本、外部字体或外部图片）。
 
 ## 快速开始
 
