@@ -1,10 +1,10 @@
 # DiarySite
 
-> 热量日记与开支日记的 Android 下载入口 —— [diary.horatio.cn](https://diary.horatio.cn)
+热量日记与开支日记的 Android 下载页：[diary.horatio.cn](https://diary.horatio.cn)
 
-单文件静态落地页，提供 [热量日记](https://github.com/HoratioShaw/CalorieDiary) 与
+单页静态站点，提供 [热量日记](https://github.com/HoratioShaw/CalorieDiary) 与
 [开支日记](https://github.com/HoratioShaw/ExpenseDiary) 的安装包下载、版本号、大小与更新说明。
-页面只有一个 `index.html`，CSS 内联，无构建步骤、无外部运行时依赖（无 CDN 脚本、外部字体或外部图片）。
+页面只有 `index.html`，CSS 内联，无构建步骤和外部运行时依赖（无 CDN 脚本、外部字体或外部图片）。
 
 ## 快速开始
 
@@ -22,7 +22,7 @@ python3 -m http.server 8000
 - 内容与样式都在 `index.html`：HTML 结构、元数据、内联 CSS 和少量脚本都在这一个文件里。
 - 图标在 `icons/`（站点通用）和 `apps/calorie/icons/`、`apps/expense/icons/`（各 App 卡片）。
 - 改完图标后跑一次 `node scripts/stamp.mjs`，它会把图标内容哈希写回 `index.html` 的 URL，避免浏览器缓存旧图标。
-- 保持"无外部运行时资源"：图标用本地文件，字体走系统字体栈。
+- 保持“无外部运行时资源”：图标用本地文件，字体走系统字体栈。
 
 ## 仓库结构
 
