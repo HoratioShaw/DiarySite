@@ -6,39 +6,34 @@
 <title>日记系列｜热量日记与开支日记</title>
 <meta name="description" content="用热量日记记三餐，用开支日记记账。下载 Android 正式版和测试版，查看更新说明与 APK 安装方法。">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#edf3f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#142126" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f3fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191623" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico?v=775ffe18" sizes="32x32">
 <link rel="icon" href="/icons/icon.svg?v=099aa1ac" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=69207d8b">
 <style>
   :root {
     color-scheme: light dark;
-    --canvas: #edf3f5;
-    --paper: #fcfefe;
-    --ink: #172e37;
-    --muted: #475f68;
-    --line: #c4d3d8;
-    --accent: #00646b;
-    --accent-hover: #004c54;
-    --accent-pressed: #003e46;
+    --canvas: #f5f3fa;
+    --paper: #fffdff;
+    --ink: #211b34;
+    --muted: #60576e;
+    --line: #dcd5e8;
+    --accent: #5935c5;
+    --accent-hover: #4524a9;
+    --accent-pressed: #391a91;
     --on-accent: #fff;
-    --focus: #00646b;
-    --control: #e2ebee;
-    --control-edge: #657c86;
-    --control-active: #fcfefe;
-    --preview: #d2e3e8;
-    --stage: #e2eef0;
-    --stage-dot: #96aeb7;
-    --calorie-paper: #e1efdc;
-    --calorie-ink: #273f31;
-    --expense-paper: #e0ebf7;
-    --expense-ink: #253d57;
-    --shadow: rgb(30 59 70 / .18);
-    --mark-shadow-sm: drop-shadow(0 1px 1px rgb(14 38 50 / .27));
-    --mark-shadow: drop-shadow(0 2px 2px rgb(14 38 50 / .21)) drop-shadow(0 8px 9px rgb(14 38 50 / .14));
+    --focus: #6740d9;
+    --control: #ebe6f3;
+    --control-active: #fffdff;
+    --control-shadow: 0 1px 3px rgb(30 20 50 / .16);
+    --calorie-paper: #dcec9f;
+    --calorie-ink: #354124;
+    --expense-paper: #e5daff;
+    --expense-ink: #4b327e;
+    --mark-shadow-sm: drop-shadow(0 1px 1px rgb(19 13 40 / .27));
+    --mark-shadow: drop-shadow(0 2px 2px rgb(19 13 40 / .2)) drop-shadow(0 9px 9px rgb(19 13 40 / .16));
     --ease: cubic-bezier(.22, .8, .24, 1);
-    --switch-time: 360ms;
     --disclosure-time: 300ms;
     --gutter: clamp(1rem, 5vw, 4rem);
     --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
@@ -46,29 +41,19 @@
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --canvas: #142126;
-      --paper: #22343c;
-      --ink: #edf7f8;
-      --muted: #c2d5d9;
-      --line: #435d66;
-      --accent: #8cd8d3;
-      --accent-hover: #abe7e3;
-      --accent-pressed: #72c6c1;
-      --on-accent: #102e32;
-      --focus: #8cd8d3;
-      --control: #192a30;
-      --control-edge: #8099a2;
-      --control-active: #3c545e;
-      --preview: #233942;
-      --stage: #1b2e35;
-      --stage-dot: #46636d;
-      --calorie-paper: #2c493c;
-      --calorie-ink: #e1f1e1;
-      --expense-paper: #304b64;
-      --expense-ink: #e6f1fc;
-      --shadow: rgb(0 12 19 / .45);
-      --mark-shadow-sm: drop-shadow(0 1px 1px rgb(0 9 13 / .55));
-      --mark-shadow: drop-shadow(0 2px 2px rgb(0 9 13 / .45)) drop-shadow(0 8px 9px rgb(0 9 13 / .35));
+      --canvas: #191623;
+      --paper: #232030;
+      --ink: #f6f0ff;
+      --muted: #c2b8d0;
+      --line: #423951;
+      --accent: #cab3ff;
+      --accent-hover: #decdff;
+      --accent-pressed: #b69bec;
+      --on-accent: #281658;
+      --focus: #cab3ff;
+      --control: #191623;
+      --control-active: #3e3550;
+      --control-shadow: 0 1px 3px rgb(12 8 25 / .45);
     }
   }
 
@@ -156,80 +141,70 @@
     font-weight: 700;
     text-decoration: none;
     text-align: center;
+    -webkit-tap-highlight-color: transparent;
   }
   .button[href]:hover { background: var(--accent-hover); }
   .button[href]:active { background: var(--accent-pressed); }
   .ico { width: 1.125rem; height: 1.125rem; flex: none; }
 
   .preview {
+    --preview-bg: #e2d6fa;
+    --preview-line: #b7a5dc;
     min-width: 0;
     padding: .875rem;
-    border: 1px solid var(--line);
+    border: 1px solid #b4a3d0;
     border-radius: 1.75rem;
-    background: var(--preview);
+    background: var(--preview-bg);
+    box-shadow: 0 1px 0 rgb(255 255 255 / .55) inset, 0 1rem 2.5rem rgb(49 29 99 / .1);
   }
   .stage {
+    position: relative;
+    isolation: isolate;
     display: grid;
-    grid-template-rows: auto 1fr;
-    justify-items: center;
-    gap: .65rem;
-    min-height: clamp(19rem, 30vw, 25.5rem);
-    padding: .75rem .875rem 1.6rem;
-    border: 1px solid var(--line);
+    place-items: center;
+    min-height: clamp(19.5rem, 33vw, 28rem);
+    overflow: hidden;
+    border: 1px solid var(--preview-line);
     border-radius: 1.125rem;
-    background: radial-gradient(circle, var(--stage-dot) 1px, transparent 1px) 0 0 / 15px 15px var(--stage);
+    background-image: radial-gradient(circle, rgb(70 43 130 / .26) 1px, transparent 1px);
+    background-size: 15px 15px;
   }
   .stage-caption {
-    justify-self: start;
+    position: absolute;
+    top: .6rem;
+    left: .7rem;
     padding: .1rem .375rem;
     border-radius: .25rem;
-    background: var(--stage);
-    color: var(--muted);
+    background: var(--preview-bg);
+    color: #514070;
     font-size: .75rem;
     font-weight: 700;
   }
-  .paper-stack {
-    position: relative;
-    isolation: isolate;
-    align-self: center;
-    width: min(87%, 17rem);
-    min-width: 0;
-  }
-  .paper-stack::before, .paper-stack::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border: 1px solid var(--line);
-    border-radius: .55rem .55rem 1.15rem .55rem;
-    background: var(--paper);
-    transform: translate(-.24rem, .22rem) rotate(-5deg);
-  }
-  .paper-stack::after { transform: translate(.24rem, .22rem) rotate(5deg); }
-  .sheet-window {
-    overflow: hidden;
-    overflow: clip;
-    border: 1px solid var(--line);
-    border-radius: .55rem .55rem 1.15rem .55rem;
-    box-shadow: 0 .55rem 1.15rem var(--shadow);
-  }
-  .sheet-track {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 100%;
-    transform: translateX(var(--sheet-offset, 0%));
-  }
-  .preview:has(#preview-expense:checked) { --sheet-offset: -100%; }
   .sheet {
+    --front: translate(-15%, -2%) rotate(-8deg) scale(1);
+    --back: translate(-25%, 6%) rotate(-12deg) scale(.89);
+    grid-area: 1 / 1;
+    width: min(59%, 16.25rem);
     min-width: 0;
     padding: clamp(.75rem, 2.25vw, 1.25rem);
-    color: var(--calorie-ink);
+    border: 1px solid rgb(48 33 76 / .3);
+    border-radius: .55rem .55rem 1.15rem .55rem;
+    color: #303820;
     background: var(--calorie-paper);
+    box-shadow: 0 1px 0 rgb(255 255 255 / .6) inset, 0 .8rem 1.5rem rgb(51 35 90 / .22);
+    transform: var(--front);
+    z-index: 1;
   }
   .sheet-expense {
-    color: var(--expense-ink);
-    background: var(--expense-paper);
+    --front: translate(15%, -2%) rotate(8deg) scale(1);
+    --back: translate(24%, 6%) rotate(12deg) scale(.89);
+    color: #473271;
+    background: #fbf7ff;
+    transform: var(--back);
+    z-index: 0;
   }
+  .preview:has(#preview-expense:checked) .sheet-calorie { transform: var(--back); }
+  .preview:has(#preview-expense:checked) .sheet-expense { transform: var(--front); z-index: 2; }
   .sheet-header { display: flex; align-items: center; gap: .375rem; font-size: .8125rem; font-weight: 780; }
   .app-ico { flex: none; filter: var(--mark-shadow); }
   .sheet-header .app-ico { width: 2.35rem; height: 2.35rem; filter: var(--mark-shadow-sm); }
@@ -243,7 +218,7 @@
     justify-content: space-between;
     gap: .25rem;
     padding-block: .37rem;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid rgb(35 30 53 / .23);
     font-size: .75rem;
   }
   .sheet-total strong, .sheet li, .meta { font-variant-numeric: tabular-nums; }
@@ -254,27 +229,30 @@
 
   .preview figcaption { display: flex; justify-content: center; margin-top: .75rem; }
   .segments {
-    position: relative;
-    isolation: isolate;
     display: inline-grid;
     grid-template-columns: 1fr 1fr;
-    padding: .2rem;
-    border: 1px solid var(--control-edge);
-    border-radius: .75rem;
+    padding: .25rem;
+    border-radius: .8rem;
     background: var(--control);
   }
-  .segments::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: .2rem auto .2rem .2rem;
-    width: calc(50% - .2rem);
-    border-radius: .5rem;
-    border: 1px solid var(--control-edge);
-    background: var(--control-active);
+  .preview .segments {
+    --control: #d4c5f1;
+    --control-active: #faf7ff;
+    --ink: #2c2051;
+    --muted: #514070;
+    --focus: #5935c5;
+    --accent: #5935c5;
   }
-  .segments:has(label:nth-child(2) :checked)::before { transform: translateX(100%); }
-  .segments label { position: relative; min-width: 0; }
+  .segments label {
+    position: relative;
+    min-width: 0;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+  .segments label, .segments span {
+    -webkit-user-select: none;
+    user-select: none;
+  }
   .segments span {
     display: grid;
     place-items: center;
@@ -284,9 +262,13 @@
     color: var(--muted);
     font-size: .875rem;
     font-weight: 700;
-    cursor: pointer;
   }
-  .segments :checked + span { color: var(--ink); }
+  .segments :checked + span {
+    background: var(--control-active);
+    box-shadow: var(--control-shadow);
+    color: var(--ink);
+  }
+  .segments label:active span { color: var(--accent); }
   .segments :focus-visible + span { outline: 2px solid var(--focus); outline-offset: -2px; }
 
   .section-head {
@@ -417,7 +399,7 @@
     .hero { grid-template-columns: 1fr; }
     .hero h1 { font-size: clamp(3rem, 10vw, 5.5rem); }
     .hero-copy > p { margin-block: 1rem 1.25rem; }
-    .stage { min-height: clamp(18rem, 74vw, 21.5rem); }
+    .stage { min-height: clamp(18.75rem, 77vw, 23rem); padding-top: 1.25rem; }
     .guide { grid-template-columns: 1fr; }
   }
   @media (max-width: 39rem) {
@@ -428,7 +410,6 @@
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
     .hero-actions .button { transition: background-color 160ms ease; }
-    .sheet-track, .segments::before { transition: transform var(--switch-time) var(--ease); }
     @supports (interpolate-size: allow-keywords) and selector(::details-content) {
       details { interpolate-size: allow-keywords; }
       summary .ico { transition: transform var(--disclosure-time) var(--ease); }
@@ -441,8 +422,10 @@
     }
   }
   @media (forced-colors: active) {
-    .segments::before { display: none; }
-    .segments :checked + span { border: 2px solid Highlight; }
+    .segments { outline: 1px solid ButtonText; }
+    .segments span { border: 2px solid transparent; }
+    .segments :checked + span { border-color: Highlight; }
+    .segments :focus-visible + span { outline-offset: 0; }
   }
 </style>
 </head>
@@ -503,37 +486,31 @@
       <figure class="preview">
         <div class="stage" aria-hidden="true">
           <span class="stage-caption">今日记录示例</span>
-          <div class="paper-stack">
-            <div class="sheet-window">
-              <div class="sheet-track">
-                <div class="sheet sheet-calorie">
-                  <div class="sheet-header">
-                    <img class="app-ico" src="/apps/calorie/icons/icon.svg?v=13deffa6" width="38" height="38" alt="">
-                    热量日记
-                  </div>
-                  <div class="sheet-total"><small>今日摄入</small><strong>1,680</strong> <span>千卡</span></div>
-                  <ul>
-                    <li><span>早餐</span><span>420 千卡</span></li>
-                    <li><span>午餐</span><span>730 千卡</span></li>
-                    <li><span>晚餐</span><span>530 千卡</span></li>
-                  </ul>
-                  <div class="mini-bars"><i style="--share:420"></i><i style="--share:730"></i><i style="--share:530"></i></div>
-                </div>
-                <div class="sheet sheet-expense">
-                  <div class="sheet-header">
-                    <img class="app-ico" src="/apps/expense/icons/icon.svg?v=345ffaf3" width="38" height="38" alt="">
-                    开支日记
-                  </div>
-                  <div class="sheet-total"><small>今日支出</small><strong>¥56.50</strong></div>
-                  <ul>
-                    <li><span>午饭</span><span>¥28.00</span></li>
-                    <li><span>地铁</span><span>¥6.00</span></li>
-                    <li><span>水果</span><span>¥22.50</span></li>
-                  </ul>
-                  <div class="mini-bars"><i style="--share:28"></i><i style="--share:6"></i><i style="--share:22.5"></i></div>
-                </div>
-              </div>
+          <div class="sheet sheet-calorie">
+            <div class="sheet-header">
+              <img class="app-ico" src="/apps/calorie/icons/icon.svg?v=13deffa6" width="38" height="38" alt="">
+              热量日记
             </div>
+            <div class="sheet-total"><small>今日摄入</small><strong>1,680</strong> <span>千卡</span></div>
+            <ul>
+              <li><span>早餐</span><span>420 千卡</span></li>
+              <li><span>午餐</span><span>730 千卡</span></li>
+              <li><span>晚餐</span><span>530 千卡</span></li>
+            </ul>
+            <div class="mini-bars"><i style="--share:420"></i><i style="--share:730"></i><i style="--share:530"></i></div>
+          </div>
+          <div class="sheet sheet-expense">
+            <div class="sheet-header">
+              <img class="app-ico" src="/apps/expense/icons/icon.svg?v=345ffaf3" width="38" height="38" alt="">
+              开支日记
+            </div>
+            <div class="sheet-total"><small>今日支出</small><strong>¥56.50</strong></div>
+            <ul>
+              <li><span>午饭</span><span>¥28.00</span></li>
+              <li><span>地铁</span><span>¥6.00</span></li>
+              <li><span>水果</span><span>¥22.50</span></li>
+            </ul>
+            <div class="mini-bars"><i style="--share:28"></i><i style="--share:6"></i><i style="--share:22.5"></i></div>
           </div>
         </div>
         <figcaption>
@@ -635,14 +612,66 @@
   (() => {
     const preview = document.querySelector('.preview');
     const heroDownload = document.querySelector('#hero-download');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const shuffleTiming = { duration: 420, fill: 'both' };
+    const shuffle = typeof KeyframeEffect === 'function' && typeof Animation === 'function'
+      ? [
+          new Animation(new KeyframeEffect(preview.querySelector('.sheet-calorie'), [
+            { transform: 'var(--front)', offset: 0 },
+            { transform: 'var(--front)', offset: .5, easing: 'ease-out' },
+            { transform: 'var(--back)', offset: 1 }
+          ], shuffleTiming), document.timeline),
+          new Animation(new KeyframeEffect(preview.querySelector('.sheet-expense'), [
+            { transform: 'var(--back)', opacity: 1, zIndex: 0, offset: 0, easing: 'ease-in-out' },
+            { opacity: 1, offset: .22 },
+            { opacity: 0, offset: .4 },
+            // 纸页藏在后方时换层，两张纸不会在可见时突然盖住对方。
+            { zIndex: 0, offset: .48 },
+            { transform: 'translate(-15%, -2%) rotate(-8deg) scale(.86)', offset: .5, easing: 'ease-out' },
+            { zIndex: 2, offset: .52 },
+            { opacity: 0, offset: .6 },
+            { opacity: 1, offset: .78 },
+            { transform: 'var(--front)', opacity: 1, zIndex: 2, offset: 1 }
+          ], shuffleTiming), document.timeline)
+        ]
+      : [];
+    let shuffleFrame = 0;
 
-    function syncPreview() {
+    function syncPreview(event) {
       const option = preview.querySelector('input:checked');
       heroDownload.setAttribute('href', `#${option.value}`);
       heroDownload.setAttribute('aria-label', `下载${option.labels[0].textContent}`);
+
+      cancelAnimationFrame(shuffleFrame);
+      if (event?.type !== 'change' || reducedMotion.matches || !shuffle.length) {
+        shuffle.forEach(animation => animation.cancel());
+        return;
+      }
+
+      // 两张纸共用一条可反向的时间轴，连续点按从当前进度接着走。
+      const duration = shuffleTiming.duration;
+      const target = option.value === 'expense' ? duration : 0;
+      const start = shuffle[0].currentTime ?? duration - target;
+      const direction = target > start ? 1 : -1;
+      let startedAt;
+      shuffle.forEach(animation => { animation.currentTime = start; });
+
+      function advance(now) {
+        startedAt ??= now;
+        const remaining = Math.abs(target - start);
+        const elapsed = Math.min(now - startedAt, remaining);
+        if (elapsed === remaining) {
+          shuffle.forEach(animation => animation.cancel());
+          return;
+        }
+        shuffle.forEach(animation => { animation.currentTime = start + elapsed * direction; });
+        shuffleFrame = requestAnimationFrame(advance);
+      }
+      shuffleFrame = requestAnimationFrame(advance);
     }
     preview.addEventListener('change', syncPreview);
     window.addEventListener('pageshow', syncPreview);
+    reducedMotion.addEventListener('change', () => syncPreview());
     syncPreview();
 
     const storage = 'https://storage.horatio.cn';
