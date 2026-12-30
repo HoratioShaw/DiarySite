@@ -3,309 +3,428 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>日记下载｜热量日记与开支日记</title>
-<meta name="description" content="下载热量日记与开支日记的 Android 安装包，查看正式版、测试版和更新说明。">
+<title>日记系列｜热量日记与开支日记</title>
+<meta name="description" content="用热量日记记三餐，用开支日记记账。下载 Android 正式版和测试版，查看更新说明与 APK 安装方法。">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f8faf7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171e1c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f3fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191623" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico?v=775ffe18" sizes="32x32">
 <link rel="icon" href="/icons/icon.svg?v=099aa1ac" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=69207d8b">
 <style>
   :root {
     color-scheme: light dark;
-    --canvas: #f8faf7;
-    --paper: #fff;
-    --ink: #202e2a;
-    --muted: #53645e;
-    --line: #d8e1da;
-    --soft: #edf2ee;
-    --leaf: #e1ecdc;
-    --leaf-rule: #b3c6ae;
-    --leaf-ink: #395844;
-    --water: #e0ebf3;
-    --water-rule: #b2c7d8;
-    --water-ink: #355770;
-    --accent: #234d42;
-    --accent-hover: #183b32;
+    --canvas: #f5f3fa;
+    --paper: #fffdff;
+    --ink: #211b34;
+    --muted: #60576e;
+    --line: #dcd5e8;
+    --accent: #5935c5;
+    --accent-hover: #4524a9;
     --on-accent: #fff;
-    --focus: #195aa5;
-    /* 网页展示用中性轮廓投影，对应 36px 和 84px 图标视口。 */
-    --mark-shadow-sm: drop-shadow(0 1px 1px rgb(0 0 0 / .23));
-    --mark-shadow: drop-shadow(0 1px 3px rgb(0 0 0 / .28));
-    --gutter: clamp(1rem, 4.5vw, 3.25rem);
-    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC",
-      "Microsoft YaHei", system-ui, sans-serif;
-    --display: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, var(--font);
+    --focus: #6740d9;
+    --pear: #dcec9f;
+    --lilac: #e5daff;
+    --mark-shadow-sm: drop-shadow(0 1px 1px rgb(19 13 40 / .27));
+    --mark-shadow: drop-shadow(0 2px 2px rgb(19 13 40 / .2)) drop-shadow(0 9px 9px rgb(19 13 40 / .16));
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --gutter: clamp(1rem, 5vw, 4rem);
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --canvas: #171e1c;
-      --paper: #202a26;
-      --ink: #edf4ef;
-      --muted: #b1c2b9;
-      --line: #3a4a42;
-      --soft: #2b3932;
-      --leaf: #2c4436;
-      --leaf-rule: #526d59;
-      --leaf-ink: #cbe2c8;
-      --water: #283f50;
-      --water-rule: #4c687e;
-      --water-ink: #c9e0f4;
-      --accent: #bde4cc;
-      --accent-hover: #d3f2dd;
-      --on-accent: #19362a;
-      --focus: #a9d1ff;
+      --canvas: #191623;
+      --paper: #232030;
+      --ink: #f6f0ff;
+      --muted: #c2b8d0;
+      --line: #423951;
+      --accent: #cab3ff;
+      --accent-hover: #decdff;
+      --on-accent: #281658;
+      --focus: #cab3ff;
     }
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  body {
-    margin: 0;
-    background: var(--canvas);
-    color: var(--ink);
-    font: 1rem/1.65 var(--font);
-  }
-  h1, h2, h3, p, dl, dd, figure { margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font: 1rem/1.65 var(--font); }
+  h1, h2, h3, p, figure { margin: 0; }
+  a { color: inherit; }
   button { font: inherit; }
-  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
   .wrap {
-    max-width: 75rem;
+    max-width: 81rem;
     margin-inline: auto;
     padding-left: max(var(--gutter), env(safe-area-inset-left));
     padding-right: max(var(--gutter), env(safe-area-inset-right));
   }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .skip-link { position: absolute; z-index: 3; top: .5rem; left: 1rem; }
+  .skip-link:not(:focus) { clip-path: inset(50%); }
   .site-header, .site-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: .75rem 1rem;
+    gap: .5rem 1rem;
   }
-  .site-header { padding-block: calc(1rem + env(safe-area-inset-top)) 1rem; }
-  .brand { display: flex; align-items: center; gap: .5rem; font-weight: 680; }
+  .site-header { min-height: 5rem; padding-top: env(safe-area-inset-top); }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    text-decoration: none;
+    font-size: 1.0625rem;
+    font-weight: 760;
+    white-space: nowrap;
+  }
   .mark { flex: none; filter: var(--mark-shadow-sm); }
-  .platform { color: var(--muted); font-size: .875rem; }
+  .site-header nav { display: flex; gap: clamp(.75rem, 3vw, 2rem); }
+  .site-header nav a, .return { font-size: .875rem; font-weight: 650; text-decoration: none; }
+  .site-header nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .site-header nav a:hover, .return:hover { text-decoration: underline; text-underline-offset: .25em; }
 
   .hero {
     display: grid;
-    grid-template-columns: 1.18fr 1fr;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
     align-items: center;
-    gap: clamp(1.5rem, 5vw, 4.5rem);
-    padding-block: clamp(2.5rem, 5.5vw, 5.25rem) clamp(2.75rem, 6vw, 5.5rem);
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(2rem, 5vw, 4.5rem) clamp(3.5rem, 8vw, 7rem);
   }
   .hero h1 {
-    font: 750 clamp(2.75rem, 5.6vw, 5rem)/1.13 var(--display);
-    letter-spacing: -.025em;
+    font-size: clamp(3rem, 6.5vw, 6rem);
+    font-weight: 820;
+    letter-spacing: -.08em;
+    line-height: 1.09;
   }
   .hero h1 span { display: block; }
-  .hero p {
-    max-width: 29em;
-    margin-top: 1.25rem;
+  .hero-copy > p {
+    margin-block: 1.4rem 1.65rem;
+    max-width: 24em;
     color: var(--muted);
-    font-size: clamp(.9375rem, 1.5vw, 1.125rem);
+    font-size: clamp(1rem, 1.55vw, 1.125rem);
+    text-wrap: pretty;
   }
+  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .625rem 1rem; }
+  .hero-platform { color: var(--muted); font-size: .8125rem; }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 3rem;
+    padding: .625rem 1rem;
+    border: 0;
+    border-radius: .7rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 180ms ease, transform 240ms var(--ease);
+  }
+  .button[href]:hover, button.button:hover { background: var(--accent-hover); }
+  .button[href]:active, button.button:active { transform: scale(.97); }
+  .ico { width: 1.125rem; height: 1.125rem; flex: none; }
 
-  /* 画出同一本日记的两页；格线分别模拟饮食记录和开支账目。 */
-  .spread {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  .preview {
+    --stage-ink: #2c2051;
+    --preview-bg: #e2d6fa;
+    --preview-line: #b7a5dc;
+    min-width: 0;
+    padding: .875rem;
+    border: 1px solid #b4a3d0;
+    border-radius: 1.75rem;
+    background: var(--preview-bg);
+    color: var(--stage-ink);
+    box-shadow: 0 1px 0 rgb(255 255 255 / .55) inset, 0 1rem 2.5rem rgb(49 29 99 / .1);
+  }
+  .stage {
     position: relative;
     isolation: isolate;
-    margin: 0 .25rem .375rem 0;
-    border-radius: .375rem 1.25rem 1.25rem .375rem;
-    box-shadow: .25rem .375rem 0 var(--line);
+    display: grid;
+    place-items: center;
+    min-height: clamp(19.5rem, 33vw, 28rem);
+    overflow: hidden;
+    border: 1px solid var(--preview-line);
+    border-radius: 1.125rem;
+    background-image: radial-gradient(circle, rgb(70 43 130 / .26) 1px, transparent 1px);
+    background-size: 15px 15px;
   }
-  .spread::after {
+  .stage-caption {
+    position: absolute;
+    top: .6rem;
+    left: .7rem;
+    padding: .1rem .375rem;
+    border-radius: .25rem;
+    background: var(--preview-bg);
+    color: #514070;
+    font-size: .75rem;
+    font-weight: 700;
+  }
+  .sheet {
+    --sheet-x: -15%;
+    --sheet-y: -2%;
+    --sheet-tilt: -8deg;
+    --sheet-scale: 1;
+    grid-area: 1 / 1;
+    z-index: 1;
+    width: min(59%, 16.25rem);
+    min-width: 10rem;
+    padding: clamp(.75rem, 2.25vw, 1.25rem);
+    border: 1px solid rgb(48 33 76 / .3);
+    border-radius: .55rem .55rem 1.15rem .55rem;
+    color: #303820;
+    background: var(--pear);
+    box-shadow: 0 1px 0 rgb(255 255 255 / .6) inset, 0 .8rem 1.5rem rgb(51 35 90 / .22);
+    transform: translate(var(--sheet-x), var(--sheet-y)) rotate(var(--sheet-tilt)) scale(var(--sheet-scale));
+    transition: transform 620ms var(--ease), z-index 0s 130ms;
+    animation: settle 760ms var(--ease) both;
+  }
+  .sheet-expense {
+    --sheet-x: 24%;
+    --sheet-y: 8%;
+    --sheet-tilt: 12deg;
+    --sheet-scale: .89;
+    z-index: 0;
+    background: #fbf7ff;
+    color: #473271;
+    animation-delay: 45ms;
+  }
+  .preview:has(#preview-expense:checked) .sheet-calorie {
+    --sheet-x: -25%;
+    --sheet-y: 8%;
+    --sheet-tilt: -12deg;
+    --sheet-scale: .89;
+    z-index: 0;
+  }
+  .preview:has(#preview-expense:checked) .sheet-expense {
+    --sheet-x: 15%;
+    --sheet-y: -2%;
+    --sheet-tilt: 8deg;
+    --sheet-scale: 1;
+    z-index: 1;
+  }
+  @keyframes settle {
+    from { translate: 0 1rem; opacity: .55; }
+    to { translate: 0 0; opacity: 1; }
+  }
+  .sheet-header { display: flex; align-items: center; gap: .375rem; font-size: .8125rem; font-weight: 780; }
+  .app-ico { flex: none; filter: var(--mark-shadow); }
+  .sheet-header .app-ico { width: 2.35rem; height: 2.35rem; filter: var(--mark-shadow-sm); }
+  .sheet-total { margin-block: .8rem .65rem; }
+  .sheet-total small { display: block; font-size: .6875rem; font-weight: 640; }
+  .sheet-total strong { font-size: clamp(1.55rem, 3.5vw, 2.65rem); line-height: 1; letter-spacing: -.065em; }
+  .sheet-total span { font-size: .6875rem; }
+  .sheet ul { list-style: none; margin: 0; padding: 0; }
+  .sheet li {
+    display: flex;
+    justify-content: space-between;
+    gap: .25rem;
+    padding-block: .37rem;
+    border-top: 1px solid rgb(35 30 53 / .23);
+    font-size: .75rem;
+  }
+  .sheet-total strong, .sheet li, .meta { font-variant-numeric: tabular-nums; }
+  .mini-bars { display: flex; gap: .25rem; height: .28rem; margin-top: .65rem; }
+  .mini-bars i { flex: var(--share); background: currentColor; border-radius: .25rem; opacity: .55; }
+  .mini-bars i:nth-child(2) { opacity: .8; }
+  .mini-bars i:nth-child(3) { opacity: .35; }
+
+  .preview figcaption { display: flex; justify-content: center; margin-top: .75rem; }
+  .segments {
+    position: relative;
+    isolation: isolate;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    padding: .2rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: var(--canvas);
+  }
+  .preview .segments {
+    --line: var(--preview-line);
+    --canvas: #d4c5f1;
+    --paper: #faf7ff;
+    --ink: var(--stage-ink);
+    --muted: #514070;
+    --focus: #5935c5;
+  }
+  .segments::before {
     content: "";
     position: absolute;
-    inset: 0 auto 0 50%;
-    border-inline-start: 1px solid rgb(0 0 0 / .16);
-    pointer-events: none;
+    z-index: -1;
+    inset: .2rem auto .2rem .2rem;
+    width: calc(50% - .2rem);
+    border-radius: .5rem;
+    background: var(--paper);
+    box-shadow: 0 1px 3px rgb(30 20 50 / .16);
+    transition: transform 330ms var(--ease);
   }
-  .page {
-    min-width: 0;
-    padding: clamp(.875rem, 2.5vw, 1.875rem);
-    background: var(--leaf);
-    color: var(--leaf-ink);
-    border-radius: .375rem 0 0 .375rem;
-    --page-rule: var(--leaf-rule);
+  .segments:has(label:nth-child(2) :checked)::before { transform: translateX(100%); }
+  .segments label { position: relative; min-width: 0; }
+  .segments span {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding-inline: .75rem;
+    border-radius: .5rem;
+    color: var(--muted);
+    font-size: .875rem;
+    font-weight: 700;
+    cursor: pointer;
   }
-  .page + .page {
-    background: var(--water);
-    color: var(--water-ink);
-    border-radius: 0 1.25rem 1.25rem 0;
-    --page-rule: var(--water-rule);
-  }
-  .page-title { font: 700 clamp(1.0625rem, 2.2vw, 1.5rem)/1.3 var(--display); }
-  .page-lines { list-style: none; padding: 0; margin: .875rem 0 0; }
-  .page-lines li {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .5rem;
-    min-height: clamp(1.875rem, 3.3vw, 2.625rem);
-    border-top: 1px solid var(--page-rule);
-    font-size: .8125rem;
-  }
-  .page-lines li:last-child { border-bottom: 1px solid var(--page-rule); }
-  .page-lines li::after {
-    content: "";
-    width: 55%;
-    border-top: 1px dashed var(--page-rule);
-  }
-  .page + .page li::after { width: 28%; border-top-style: solid; }
+  .segments :checked + span { color: var(--ink); }
+  .segments :focus-visible + span { outline: 2px solid var(--focus); outline-offset: -2px; }
 
   .section-head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: .125rem 1rem;
-    margin-bottom: .875rem;
+    gap: .25rem 1rem;
+    margin-bottom: 1.25rem;
   }
-  .section-head h2 { font-size: 1.375rem; line-height: 1.35; }
-  .shelf {
-    background: var(--paper);
+  .section-head h2, .guide h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.55rem);
+    line-height: 1.2;
+    letter-spacing: -.055em;
+  }
+  .section-head p, .guide-intro p { color: var(--muted); font-size: .9375rem; }
+  .catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+  .product {
+    --product-band: var(--pear);
+    --product-ink: #354124;
+    min-width: 0;
     border: 1px solid var(--line);
     border-radius: 1.25rem;
+    background: var(--paper);
   }
-  .card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(10rem, .7fr) minmax(9rem, auto);
+  .product-expense { --product-band: var(--lilac); --product-ink: #4b327e; }
+  .product-intro {
+    display: flex;
     align-items: center;
-    gap: .75rem clamp(1rem, 2.5vw, 2rem);
-    padding: clamp(1rem, 2.5vw, 1.625rem);
+    gap: clamp(.625rem, 2vw, 1rem);
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border-radius: calc(1.25rem - 1px) calc(1.25rem - 1px) 0 0;
+    background: var(--product-band);
+    color: var(--product-ink);
   }
-  .card + .card { border-top: 1px solid var(--line); }
-  .app-head { display: flex; align-items: center; gap: clamp(.625rem, 1.5vw, 1rem); }
-  .app-ico { flex: none; filter: var(--mark-shadow); }
-  .app-head h3 { font-size: 1.375rem; line-height: 1.25; }
-  .app-head p { color: var(--muted); font-size: .875rem; margin-top: .375rem; }
-  .release { min-width: 0; }
-  .channels {
-    display: inline-flex;
-    gap: .1875rem;
-    max-width: 100%;
-    padding: .1875rem;
-    border-radius: .75rem;
-    background: var(--soft);
-    vertical-align: top;
-  }
-  .option { position: relative; }
-  .option span, .channel-name {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding-inline: .75rem;
-    border-radius: .5625rem;
-    color: var(--muted);
-    font-size: .875rem;
-  }
-  .option span { cursor: pointer; }
-  .option :checked + span { background: var(--paper); color: var(--ink); font-weight: 700; }
-  .option :focus-visible + span { outline: 2px solid var(--focus); outline-offset: -2px; }
-  .channel-name { padding-inline: 0; color: var(--ink); font-weight: 650; }
+  .product-intro .app-ico { width: clamp(3.5rem, 7vw, 5rem); height: auto; }
+  .product-intro h3 { font-size: clamp(1.3rem, 2.75vw, 1.8rem); letter-spacing: -.045em; line-height: 1.2; }
+  .product-intro p { margin-top: .35rem; font-size: .875rem; }
+  .release { padding: clamp(1rem, 3vw, 1.75rem); }
+  .release-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem; }
+  .channel-name { min-height: 2.75rem; display: inline-grid; align-items: center; font-weight: 700; font-size: .875rem; }
   .meta {
     display: flex;
     flex-wrap: wrap;
-    gap: .125rem .625rem;
-    min-height: 1.4em;
-    margin-top: .25rem;
+    gap: .125rem .85rem;
+    margin-top: .75rem;
     color: var(--muted);
     font-size: .8125rem;
-    font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
   }
-  .meta .version { color: var(--ink); font-weight: 650; }
-  .status { color: var(--muted); font-size: .8125rem; overflow-wrap: anywhere; }
+  .version { color: var(--ink); font-weight: 700; }
+  .status { margin-top: .65rem; color: var(--muted); font-size: .875rem; }
   .status:empty { display: none; }
+  .status-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .55rem; }
   .retry {
-    min-height: 2.75rem;
-    padding: 0 .625rem;
+    min-height: 44px;
+    padding: 0 .5rem;
     border: 0;
-    border-radius: .5rem;
-    background: var(--soft);
-    color: var(--ink);
+    background: transparent;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    font-size: .875rem;
     cursor: pointer;
   }
   .retry[aria-disabled="true"] { cursor: wait; }
-  .download {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: .5rem;
-    padding: .625rem 1rem;
-    min-height: 3rem;
-    border-radius: .75rem;
-    background: var(--accent);
-    color: var(--on-accent);
-    text-decoration: none;
-    font-weight: 680;
-    text-align: center;
-  }
-  .download[href]:hover { background: var(--accent-hover); }
-  .download[aria-disabled="true"] { background: var(--soft); color: var(--muted); }
-  .ico { width: 1.125rem; height: 1.125rem; flex: none; }
-  .notes {
-    grid-column: 2 / -1;
-    border-top: 1px solid var(--line);
-    min-width: 0;
-    color: var(--muted);
-    font-size: .875rem;
-  }
-  .notes summary {
+  .download[aria-disabled="true"] { background: var(--canvas); color: var(--muted); }
+  .notes { border-top: 1px solid var(--line); }
+  summary {
     display: flex;
     align-items: center;
-    gap: .375rem;
-    min-height: 2.75rem;
+    justify-content: space-between;
+    gap: .75rem;
+    min-height: 3rem;
+    padding-block: .625rem;
     list-style: none;
+    font-weight: 670;
     cursor: pointer;
   }
-  .notes summary::-webkit-details-marker { display: none; }
-  .notes summary .ico { width: .875rem; height: .875rem; }
-  .notes[open] summary .ico { transform: rotate(90deg); }
+  summary::-webkit-details-marker { display: none; }
+  summary .ico { transition: transform 270ms var(--ease); }
+  details[open] > summary .ico { transform: rotate(90deg); }
+  .notes summary { padding-inline: clamp(1rem, 3vw, 1.75rem); font-size: .875rem; }
   .log-body {
-    max-height: 16rem;
+    margin: 0 clamp(1rem, 3vw, 1.75rem) 1rem;
+    max-height: 15rem;
     overflow: auto;
     overflow-wrap: anywhere;
-    padding: 0 .5rem .5rem;
+    color: var(--muted);
+    font-size: .875rem;
   }
   .log-body p { color: var(--ink); font-weight: 650; }
   .log-body p:not(:first-child) { margin-top: .625rem; }
   .log-body ul { margin: .25rem 0; padding-left: 1.25rem; }
-  .noscript-note { margin-top: .75rem; color: var(--muted); }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    details { interpolate-size: allow-keywords; }
+    details::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition: block-size 350ms var(--ease), opacity 220ms ease, content-visibility 350ms allow-discrete;
+    }
+    details[open]::details-content { block-size: auto; opacity: 1; }
   }
+  .noscript-note { margin-top: .75rem; color: var(--muted); }
+  .guide {
+    display: grid;
+    grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+    gap: 1.75rem clamp(2rem, 6vw, 6rem);
+    margin-block: clamp(3rem, 8vw, 7rem);
+    padding-top: clamp(1.75rem, 4vw, 3rem);
+    border-top: 1px solid var(--line);
+  }
+  .guide-intro p { margin-top: .65rem; max-width: 22em; }
+  .questions details { border-bottom: 1px solid var(--line); }
+  .questions summary { min-height: 3.5rem; }
+  .questions p { max-width: 42em; margin-bottom: 1rem; color: var(--muted); font-size: .9375rem; }
   .site-footer {
     flex-wrap: wrap;
-    padding-block: 1.125rem calc(1.75rem + env(safe-area-inset-bottom));
+    padding-block: 1rem calc(1rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
     color: var(--muted);
-    font-size: .8125rem;
+    font-size: .875rem;
   }
+  .footer-id { display: flex; align-items: center; gap: .4rem; }
 
-  @media (max-width: 51rem) {
-    .hero { gap: 1.625rem; }
-    .card { grid-template-columns: minmax(0, 1fr) auto; }
-    .app-head, .notes { grid-column: 1 / -1; }
-  }
-
-  @media (max-width: 46rem) {
+  @media (max-width: 49rem) {
     .hero { grid-template-columns: 1fr; }
-    .hero h1 { font-size: clamp(2.25rem, 8.5vw, 3.5rem); }
-    .spread { max-width: 28rem; }
-    .app-ico { width: 68px; height: 68px; }
+    .hero h1 { font-size: clamp(3rem, 10vw, 5.5rem); }
+    .hero-copy > p { margin-block: 1rem 1.25rem; }
+    .stage { min-height: clamp(18.75rem, 77vw, 23rem); padding-top: 1.25rem; }
+    .guide { grid-template-columns: 1fr; }
   }
-
-  @media (max-width: 25rem) {
-    .card { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 39rem) {
+    .catalog { grid-template-columns: 1fr; }
+    .preview { padding: .625rem; border-radius: 1.35rem; }
+    .stage { border-radius: .9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
@@ -338,91 +457,169 @@
     </symbol>
   </svg>
 
-  <header class="wrap site-header">
-    <div class="brand">
+  <a class="skip-link button" href="#main">跳到主要内容</a>
+  <header class="wrap site-header" id="top">
+    <a class="brand" href="#top">
       <img class="mark" src="/icons/icon.svg?v=099aa1ac" width="36" height="36" alt="">
-      日记下载
-    </div>
-    <span class="platform">适用于 Android</span>
+      日记系列
+    </a>
+    <nav aria-label="站内导航">
+      <a href="#downloads">应用下载</a>
+      <a href="#guide">安装帮助</a>
+    </nav>
   </header>
 
-  <main class="wrap">
+  <main class="wrap" id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div>
-        <h1 id="hero-title"><span>记下三餐，</span><span>也记下每一笔。</span></h1>
-        <p>用热量日记记录饮食，用开支日记记账。</p>
+      <div class="hero-copy">
+        <h1 id="hero-title"><span>吃了什么，</span><span>花了多少？</span></h1>
+        <p>用热量日记记三餐，看一天摄入多少热量；用开支日记记账，看钱都花在哪儿。</p>
+        <div class="hero-actions">
+          <a class="button" id="hero-download" href="#downloads">
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+            <span>选择日记下载</span>
+          </a>
+          <span class="hero-platform">Android 安装包</span>
+        </div>
       </div>
-      <figure class="spread" aria-hidden="true">
-        <div class="page">
-          <div class="page-title">饮食记录</div>
-          <ul class="page-lines"><li>早餐</li><li>午餐</li><li>晚餐</li></ul>
+      <figure class="preview">
+        <div class="stage" aria-hidden="true">
+          <span class="stage-caption">今日记录示例</span>
+          <div class="sheet sheet-calorie">
+            <div class="sheet-header">
+              <img class="app-ico" src="/apps/calorie/icons/icon.svg?v=13deffa6" width="38" height="38" alt="">
+              热量日记
+            </div>
+            <div class="sheet-total"><small>今日摄入</small><strong>1,680</strong> <span>千卡</span></div>
+            <ul>
+              <li><span>早餐</span><span>420 千卡</span></li>
+              <li><span>午餐</span><span>730 千卡</span></li>
+              <li><span>晚餐</span><span>530 千卡</span></li>
+            </ul>
+            <div class="mini-bars"><i style="--share:420"></i><i style="--share:730"></i><i style="--share:530"></i></div>
+          </div>
+          <div class="sheet sheet-expense">
+            <div class="sheet-header">
+              <img class="app-ico" src="/apps/expense/icons/icon.svg?v=345ffaf3" width="38" height="38" alt="">
+              开支日记
+            </div>
+            <div class="sheet-total"><small>今日支出</small><strong>¥56.50</strong></div>
+            <ul>
+              <li><span>午饭</span><span>¥28.00</span></li>
+              <li><span>地铁</span><span>¥6.00</span></li>
+              <li><span>水果</span><span>¥22.50</span></li>
+            </ul>
+            <div class="mini-bars"><i style="--share:28"></i><i style="--share:6"></i><i style="--share:22.5"></i></div>
+          </div>
         </div>
-        <div class="page">
-          <div class="page-title">开支记录</div>
-          <ul class="page-lines"><li>餐饮</li><li>交通</li><li>日用</li></ul>
-        </div>
+        <figcaption>
+          <div class="segments" role="group" aria-label="切换今日记录示例">
+            <label><input class="sr-only" id="preview-calorie" name="preview" type="radio" value="calorie" checked><span>热量日记</span></label>
+            <label><input class="sr-only" id="preview-expense" name="preview" type="radio" value="expense"><span>开支日记</span></label>
+          </div>
+        </figcaption>
       </figure>
     </section>
 
-    <section aria-labelledby="downloads-title">
+    <section id="downloads" aria-labelledby="downloads-title" tabindex="-1">
       <div class="section-head">
-        <h2 id="downloads-title">下载安装</h2>
-        <p class="platform">Android APK（arm64-v8a）</p>
+        <h2 id="downloads-title">下载日记</h2>
+        <p>适用于 64 位 ARM Android 设备（arm64-v8a）</p>
       </div>
-      <div class="shelf">
-        <article class="card" data-app="CalorieDiary" aria-labelledby="calorie-title">
-          <div class="app-head">
-            <img class="app-ico" src="/apps/calorie/icons/icon.svg?v=13deffa6" width="84" height="84" alt="">
+      <div class="catalog">
+        <article class="product" id="calorie" data-app="CalorieDiary" aria-labelledby="calorie-title" tabindex="-1">
+          <div class="product-intro">
+            <img class="app-ico" src="/apps/calorie/icons/icon.svg?v=13deffa6" width="80" height="80" alt="">
             <div>
               <h3 id="calorie-title">热量日记</h3>
-              <p>记下吃了什么，查看热量摄入。</p>
+              <p>记下每餐吃了什么，回看一天的热量摄入。</p>
             </div>
           </div>
         </article>
-        <article class="card" data-app="ExpenseDiary" aria-labelledby="expense-title">
-          <div class="app-head">
-            <img class="app-ico" src="/apps/expense/icons/icon.svg?v=345ffaf3" width="84" height="84" alt="">
+        <article class="product product-expense" id="expense" data-app="ExpenseDiary" aria-labelledby="expense-title" tabindex="-1">
+          <div class="product-intro">
+            <img class="app-ico" src="/apps/expense/icons/icon.svg?v=345ffaf3" width="80" height="80" alt="">
             <div>
               <h3 id="expense-title">开支日记</h3>
-              <p>记下日常开支，看看钱花在哪儿。</p>
+              <p>从一顿饭到一趟地铁，随手记下日常开销。</p>
             </div>
           </div>
         </article>
       </div>
-      <noscript><p class="noscript-note">启用 JavaScript 后刷新页面，即可获取安装包。</p></noscript>
+      <noscript><p class="noscript-note">请启用 JavaScript 并刷新页面，获取当前可下载的版本。</p></noscript>
+    </section>
+
+    <section class="guide" id="guide" aria-labelledby="guide-title" tabindex="-1">
+      <div class="guide-intro">
+        <h2 id="guide-title">安装与更新</h2>
+        <p>第一次用 APK 安装，或想提前体验新功能？从这里开始。</p>
+      </div>
+      <div class="questions">
+        <details>
+          <summary>下载后怎么安装？ <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>在 Android 设备上打开下载的 APK，按系统提示安装。若系统要求授权，请仅为这次打开 APK 的浏览器或文件管理器开启「允许安装未知应用」，安装后可关闭。</p>
+        </details>
+        <details>
+          <summary>正式版和测试版怎么选？ <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>日常使用优先选正式版。测试版可能提前带来新功能，也可能遇到尚未修复的问题。下载前可以展开对应版本的更新说明。</p>
+        </details>
+        <details>
+          <summary>电脑下载后能直接安装吗？ <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>可以先用电脑下载，再把 APK 传到 Android 设备上安装。这里提供的是 Android 安装包，不能直接安装到 macOS、Windows 或 iPhone。</p>
+        </details>
+      </div>
     </section>
   </main>
 
-  <footer class="wrap site-footer">
-    <span>日记系列</span>
-    <span>下载 APK 后，在 Android 设备上打开安装。</span>
-  </footer>
+  <div class="wrap">
+    <footer class="site-footer">
+      <span class="footer-id"><img class="mark" src="/icons/icon.svg?v=099aa1ac" width="26" height="26" alt="">日记系列</span>
+      <a class="return" href="#top">回到顶部</a>
+    </footer>
+  </div>
 
   <template id="release-controls">
     <div class="release">
-      <div class="channels" role="group" hidden>
-        <label class="option"><input class="sr-only" type="radio" value="stable" checked><span>正式版</span></label>
-        <label class="option"><input class="sr-only" type="radio" value="beta"><span>测试版</span></label>
+      <div class="release-bar">
+        <div class="segments channels" role="group" hidden>
+          <label><input class="sr-only" type="radio" value="stable" checked><span>正式版</span></label>
+          <label><input class="sr-only" type="radio" value="beta"><span>测试版</span></label>
+        </div>
+        <span class="channel-name">版本信息</span>
+        <a class="button download" role="button" aria-disabled="true">
+          <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+          <span class="download-label">下载 APK</span>
+        </a>
       </div>
-      <span class="channel-name" hidden></span>
       <p class="meta" aria-live="polite" hidden>
         <span class="version"></span><time hidden></time><span class="size" hidden></span>
       </p>
-      <p class="status" role="status"></p>
-      <button class="retry" type="button" hidden>重试</button>
+      <div class="status-actions">
+        <p class="status" role="status"></p>
+        <button class="retry" type="button" hidden>重试</button>
+      </div>
     </div>
-    <a class="download" role="button" aria-disabled="true">
-      <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
-      <span class="download-label">下载 APK</span>
-    </a>
     <details class="notes" hidden>
-      <summary><svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg>更新说明</summary>
+      <summary>更新说明 <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="log-body" role="region" tabindex="0"></div>
     </details>
   </template>
 
   <script>
   (() => {
+    const preview = document.querySelector('.preview');
+    const heroDownload = document.querySelector('#hero-download');
+    const heroDownloadLabel = heroDownload.querySelector('span');
+
+    function syncPreview() {
+      const option = preview.querySelector('input:checked');
+      heroDownload.setAttribute('href', `#${option.value}`);
+      heroDownloadLabel.textContent = `查看${option.labels[0].textContent}下载`;
+    }
+    preview.addEventListener('change', syncPreview);
+    window.addEventListener('pageshow', syncPreview);
+    syncPreview();
+
     const storage = 'https://storage.horatio.cn';
     const channels = ['stable', 'beta'];
     const names = { stable: '正式版', beta: '测试版' };
@@ -547,8 +744,8 @@
 
         group.hidden = available.length < 2;
         options.forEach(option => { option.checked = option.value === selected; });
-        channelName.hidden = available.length !== 1;
-        channelName.textContent = channelName.hidden ? '' : names[selected];
+        channelName.hidden = available.length > 1;
+        channelName.textContent = next ? names[selected] : '版本信息';
         if (status.textContent !== message) status.textContent = message;
         retry.hidden = !showRetry;
         retry.setAttribute('aria-disabled', String(probing));
@@ -574,12 +771,14 @@
           if (size.textContent !== sizeText) size.textContent = sizeText;
           if (version.textContent !== next.version) version.textContent = next.version;
           if (displayed?.log !== next.log) renderLog(log, next.log);
-          if ((focusInRetry && retry.hidden) || (focusInGroup && group.hidden)) download.focus();
         } else {
           download.removeAttribute('href');
           download.removeAttribute('aria-label');
           download.setAttribute('role', 'button');
           download.setAttribute('aria-disabled', 'true');
+        }
+        if ((focusInRetry && retry.hidden) || (focusInGroup && group.hidden)) {
+          (next ? download : card).focus({ preventScroll: true });
         }
         displayed = next;
       }
