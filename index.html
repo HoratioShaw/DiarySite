@@ -6,49 +6,75 @@
 <title>日记系列｜热量日记与开支日记</title>
 <meta name="description" content="用热量日记记三餐，用开支日记记账。下载 Android 正式版和测试版，查看更新说明与 APK 安装方法。">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f5f3fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191623" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#edf3f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#142126" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico?v=775ffe18" sizes="32x32">
 <link rel="icon" href="/icons/icon.svg?v=099aa1ac" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=69207d8b">
 <style>
   :root {
     color-scheme: light dark;
-    --canvas: #f5f3fa;
-    --paper: #fffdff;
-    --ink: #211b34;
-    --muted: #60576e;
-    --line: #dcd5e8;
-    --accent: #5935c5;
-    --accent-hover: #4524a9;
+    --canvas: #edf3f5;
+    --paper: #fcfefe;
+    --ink: #172e37;
+    --muted: #475f68;
+    --line: #c4d3d8;
+    --accent: #00646b;
+    --accent-hover: #004c54;
+    --accent-pressed: #003e46;
     --on-accent: #fff;
-    --focus: #6740d9;
-    --pear: #dcec9f;
-    --lilac: #e5daff;
-    --mark-shadow-sm: drop-shadow(0 1px 1px rgb(19 13 40 / .27));
-    --mark-shadow: drop-shadow(0 2px 2px rgb(19 13 40 / .2)) drop-shadow(0 9px 9px rgb(19 13 40 / .16));
-    --ease: cubic-bezier(.22, 1, .36, 1);
+    --focus: #00646b;
+    --control: #e2ebee;
+    --control-edge: #657c86;
+    --control-active: #fcfefe;
+    --preview: #d2e3e8;
+    --stage: #e2eef0;
+    --stage-dot: #96aeb7;
+    --calorie-paper: #e1efdc;
+    --calorie-ink: #273f31;
+    --expense-paper: #e0ebf7;
+    --expense-ink: #253d57;
+    --shadow: rgb(30 59 70 / .18);
+    --mark-shadow-sm: drop-shadow(0 1px 1px rgb(14 38 50 / .27));
+    --mark-shadow: drop-shadow(0 2px 2px rgb(14 38 50 / .21)) drop-shadow(0 8px 9px rgb(14 38 50 / .14));
+    --ease: cubic-bezier(.22, .8, .24, 1);
+    --switch-time: 360ms;
+    --disclosure-time: 300ms;
     --gutter: clamp(1rem, 5vw, 4rem);
     --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --canvas: #191623;
-      --paper: #232030;
-      --ink: #f6f0ff;
-      --muted: #c2b8d0;
-      --line: #423951;
-      --accent: #cab3ff;
-      --accent-hover: #decdff;
-      --on-accent: #281658;
-      --focus: #cab3ff;
+      --canvas: #142126;
+      --paper: #22343c;
+      --ink: #edf7f8;
+      --muted: #c2d5d9;
+      --line: #435d66;
+      --accent: #8cd8d3;
+      --accent-hover: #abe7e3;
+      --accent-pressed: #72c6c1;
+      --on-accent: #102e32;
+      --focus: #8cd8d3;
+      --control: #192a30;
+      --control-edge: #8099a2;
+      --control-active: #3c545e;
+      --preview: #233942;
+      --stage: #1b2e35;
+      --stage-dot: #46636d;
+      --calorie-paper: #2c493c;
+      --calorie-ink: #e1f1e1;
+      --expense-paper: #304b64;
+      --expense-ink: #e6f1fc;
+      --shadow: rgb(0 12 19 / .45);
+      --mark-shadow-sm: drop-shadow(0 1px 1px rgb(0 9 13 / .55));
+      --mark-shadow: drop-shadow(0 2px 2px rgb(0 9 13 / .45)) drop-shadow(0 8px 9px rgb(0 9 13 / .35));
     }
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  html { scroll-padding-top: 1.5rem; }
   body { margin: 0; background: var(--canvas); color: var(--ink); font: 1rem/1.65 var(--font); }
   h1, h2, h3, p, figure { margin: 0; }
   a { color: inherit; }
@@ -130,93 +156,79 @@
     font-weight: 700;
     text-decoration: none;
     text-align: center;
-    transition: background-color 180ms ease, transform 240ms var(--ease);
   }
-  .button[href]:hover, button.button:hover { background: var(--accent-hover); }
-  .button[href]:active, button.button:active { transform: scale(.97); }
+  .button[href]:hover { background: var(--accent-hover); }
+  .button[href]:active { background: var(--accent-pressed); }
   .ico { width: 1.125rem; height: 1.125rem; flex: none; }
 
   .preview {
-    --stage-ink: #2c2051;
-    --preview-bg: #e2d6fa;
-    --preview-line: #b7a5dc;
     min-width: 0;
     padding: .875rem;
-    border: 1px solid #b4a3d0;
+    border: 1px solid var(--line);
     border-radius: 1.75rem;
-    background: var(--preview-bg);
-    color: var(--stage-ink);
-    box-shadow: 0 1px 0 rgb(255 255 255 / .55) inset, 0 1rem 2.5rem rgb(49 29 99 / .1);
+    background: var(--preview);
   }
   .stage {
-    position: relative;
-    isolation: isolate;
     display: grid;
-    place-items: center;
-    min-height: clamp(19.5rem, 33vw, 28rem);
-    overflow: hidden;
-    border: 1px solid var(--preview-line);
+    grid-template-rows: auto 1fr;
+    justify-items: center;
+    gap: .65rem;
+    min-height: clamp(19rem, 30vw, 25.5rem);
+    padding: .75rem .875rem 1.6rem;
+    border: 1px solid var(--line);
     border-radius: 1.125rem;
-    background-image: radial-gradient(circle, rgb(70 43 130 / .26) 1px, transparent 1px);
-    background-size: 15px 15px;
+    background: radial-gradient(circle, var(--stage-dot) 1px, transparent 1px) 0 0 / 15px 15px var(--stage);
   }
   .stage-caption {
-    position: absolute;
-    top: .6rem;
-    left: .7rem;
+    justify-self: start;
     padding: .1rem .375rem;
     border-radius: .25rem;
-    background: var(--preview-bg);
-    color: #514070;
+    background: var(--stage);
+    color: var(--muted);
     font-size: .75rem;
     font-weight: 700;
   }
-  .sheet {
-    --sheet-x: -15%;
-    --sheet-y: -2%;
-    --sheet-tilt: -8deg;
-    --sheet-scale: 1;
-    grid-area: 1 / 1;
-    z-index: 1;
-    width: min(59%, 16.25rem);
-    min-width: 10rem;
-    padding: clamp(.75rem, 2.25vw, 1.25rem);
-    border: 1px solid rgb(48 33 76 / .3);
+  .paper-stack {
+    position: relative;
+    isolation: isolate;
+    align-self: center;
+    width: min(87%, 17rem);
+    min-width: 0;
+  }
+  .paper-stack::before, .paper-stack::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid var(--line);
     border-radius: .55rem .55rem 1.15rem .55rem;
-    color: #303820;
-    background: var(--pear);
-    box-shadow: 0 1px 0 rgb(255 255 255 / .6) inset, 0 .8rem 1.5rem rgb(51 35 90 / .22);
-    transform: translate(var(--sheet-x), var(--sheet-y)) rotate(var(--sheet-tilt)) scale(var(--sheet-scale));
-    transition: transform 620ms var(--ease), z-index 0s 130ms;
-    animation: settle 760ms var(--ease) both;
+    background: var(--paper);
+    transform: translate(-.24rem, .22rem) rotate(-5deg);
+  }
+  .paper-stack::after { transform: translate(.24rem, .22rem) rotate(5deg); }
+  .sheet-window {
+    overflow: hidden;
+    overflow: clip;
+    border: 1px solid var(--line);
+    border-radius: .55rem .55rem 1.15rem .55rem;
+    box-shadow: 0 .55rem 1.15rem var(--shadow);
+  }
+  .sheet-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    transform: translateX(var(--sheet-offset, 0%));
+  }
+  .preview:has(#preview-expense:checked) { --sheet-offset: -100%; }
+  .sheet {
+    min-width: 0;
+    padding: clamp(.75rem, 2.25vw, 1.25rem);
+    color: var(--calorie-ink);
+    background: var(--calorie-paper);
   }
   .sheet-expense {
-    --sheet-x: 24%;
-    --sheet-y: 8%;
-    --sheet-tilt: 12deg;
-    --sheet-scale: .89;
-    z-index: 0;
-    background: #fbf7ff;
-    color: #473271;
-    animation-delay: 45ms;
-  }
-  .preview:has(#preview-expense:checked) .sheet-calorie {
-    --sheet-x: -25%;
-    --sheet-y: 8%;
-    --sheet-tilt: -12deg;
-    --sheet-scale: .89;
-    z-index: 0;
-  }
-  .preview:has(#preview-expense:checked) .sheet-expense {
-    --sheet-x: 15%;
-    --sheet-y: -2%;
-    --sheet-tilt: 8deg;
-    --sheet-scale: 1;
-    z-index: 1;
-  }
-  @keyframes settle {
-    from { translate: 0 1rem; opacity: .55; }
-    to { translate: 0 0; opacity: 1; }
+    color: var(--expense-ink);
+    background: var(--expense-paper);
   }
   .sheet-header { display: flex; align-items: center; gap: .375rem; font-size: .8125rem; font-weight: 780; }
   .app-ico { flex: none; filter: var(--mark-shadow); }
@@ -231,7 +243,7 @@
     justify-content: space-between;
     gap: .25rem;
     padding-block: .37rem;
-    border-top: 1px solid rgb(35 30 53 / .23);
+    border-top: 1px solid var(--line);
     font-size: .75rem;
   }
   .sheet-total strong, .sheet li, .meta { font-variant-numeric: tabular-nums; }
@@ -247,17 +259,9 @@
     display: inline-grid;
     grid-template-columns: 1fr 1fr;
     padding: .2rem;
-    border: 1px solid var(--line);
+    border: 1px solid var(--control-edge);
     border-radius: .75rem;
-    background: var(--canvas);
-  }
-  .preview .segments {
-    --line: var(--preview-line);
-    --canvas: #d4c5f1;
-    --paper: #faf7ff;
-    --ink: var(--stage-ink);
-    --muted: #514070;
-    --focus: #5935c5;
+    background: var(--control);
   }
   .segments::before {
     content: "";
@@ -266,9 +270,8 @@
     inset: .2rem auto .2rem .2rem;
     width: calc(50% - .2rem);
     border-radius: .5rem;
-    background: var(--paper);
-    box-shadow: 0 1px 3px rgb(30 20 50 / .16);
-    transition: transform 330ms var(--ease);
+    border: 1px solid var(--control-edge);
+    background: var(--control-active);
   }
   .segments:has(label:nth-child(2) :checked)::before { transform: translateX(100%); }
   .segments label { position: relative; min-width: 0; }
@@ -302,14 +305,14 @@
   .section-head p, .guide-intro p { color: var(--muted); font-size: .9375rem; }
   .catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
   .product {
-    --product-band: var(--pear);
-    --product-ink: #354124;
+    --product-band: var(--calorie-paper);
+    --product-ink: var(--calorie-ink);
     min-width: 0;
     border: 1px solid var(--line);
     border-radius: 1.25rem;
     background: var(--paper);
   }
-  .product-expense { --product-band: var(--lilac); --product-ink: #4b327e; }
+  .product-expense { --product-band: var(--expense-paper); --product-ink: var(--expense-ink); }
   .product-intro {
     display: flex;
     align-items: center;
@@ -323,7 +326,14 @@
   .product-intro h3 { font-size: clamp(1.3rem, 2.75vw, 1.8rem); letter-spacing: -.045em; line-height: 1.2; }
   .product-intro p { margin-top: .35rem; font-size: .875rem; }
   .release { padding: clamp(1rem, 3vw, 1.75rem); }
-  .release-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem; }
+  .release-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .65rem;
+    min-height: 3.25rem;
+  }
   .channel-name { min-height: 2.75rem; display: inline-grid; align-items: center; font-weight: 700; font-size: .875rem; }
   .meta {
     display: flex;
@@ -364,7 +374,6 @@
     cursor: pointer;
   }
   summary::-webkit-details-marker { display: none; }
-  summary .ico { transition: transform 270ms var(--ease); }
   details[open] > summary .ico { transform: rotate(90deg); }
   .notes summary { padding-inline: clamp(1rem, 3vw, 1.75rem); font-size: .875rem; }
   /* 底部留白算入折叠区高度，避免外边距在动画结束时跳出。 */
@@ -382,16 +391,6 @@
   .log-body li + li { margin-top: .25rem; }
   .log-body a { color: var(--accent); text-underline-offset: .15em; }
   .log-body code { padding: .1em .25em; border-radius: .25rem; background: var(--canvas); color: var(--ink); }
-  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
-    details { interpolate-size: allow-keywords; }
-    details::details-content {
-      block-size: 0;
-      opacity: 0;
-      overflow: clip;
-      transition: block-size 350ms var(--ease), opacity 220ms ease, content-visibility 350ms allow-discrete;
-    }
-    details[open]::details-content { block-size: auto; opacity: 1; }
-  }
   .noscript-note { margin-top: .75rem; color: var(--muted); }
   .guide {
     display: grid;
@@ -418,7 +417,7 @@
     .hero { grid-template-columns: 1fr; }
     .hero h1 { font-size: clamp(3rem, 10vw, 5.5rem); }
     .hero-copy > p { margin-block: 1rem 1.25rem; }
-    .stage { min-height: clamp(18.75rem, 77vw, 23rem); padding-top: 1.25rem; }
+    .stage { min-height: clamp(18rem, 74vw, 21.5rem); }
     .guide { grid-template-columns: 1fr; }
   }
   @media (max-width: 39rem) {
@@ -426,9 +425,24 @@
     .preview { padding: .625rem; border-radius: 1.35rem; }
     .stage { border-radius: .9rem; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    .hero-actions .button { transition: background-color 160ms ease; }
+    .sheet-track, .segments::before { transition: transform var(--switch-time) var(--ease); }
+    @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+      details { interpolate-size: allow-keywords; }
+      summary .ico { transition: transform var(--disclosure-time) var(--ease); }
+      details::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition: block-size var(--disclosure-time) var(--ease), content-visibility var(--disclosure-time) allow-discrete;
+      }
+      details[open]::details-content { block-size: auto; }
+    }
+  }
+  @media (forced-colors: active) {
+    .segments::before { display: none; }
+    .segments :checked + span { border: 2px solid Highlight; }
   }
 </style>
 </head>
@@ -489,31 +503,37 @@
       <figure class="preview">
         <div class="stage" aria-hidden="true">
           <span class="stage-caption">今日记录示例</span>
-          <div class="sheet sheet-calorie">
-            <div class="sheet-header">
-              <img class="app-ico" src="/apps/calorie/icons/icon.svg?v=13deffa6" width="38" height="38" alt="">
-              热量日记
+          <div class="paper-stack">
+            <div class="sheet-window">
+              <div class="sheet-track">
+                <div class="sheet sheet-calorie">
+                  <div class="sheet-header">
+                    <img class="app-ico" src="/apps/calorie/icons/icon.svg?v=13deffa6" width="38" height="38" alt="">
+                    热量日记
+                  </div>
+                  <div class="sheet-total"><small>今日摄入</small><strong>1,680</strong> <span>千卡</span></div>
+                  <ul>
+                    <li><span>早餐</span><span>420 千卡</span></li>
+                    <li><span>午餐</span><span>730 千卡</span></li>
+                    <li><span>晚餐</span><span>530 千卡</span></li>
+                  </ul>
+                  <div class="mini-bars"><i style="--share:420"></i><i style="--share:730"></i><i style="--share:530"></i></div>
+                </div>
+                <div class="sheet sheet-expense">
+                  <div class="sheet-header">
+                    <img class="app-ico" src="/apps/expense/icons/icon.svg?v=345ffaf3" width="38" height="38" alt="">
+                    开支日记
+                  </div>
+                  <div class="sheet-total"><small>今日支出</small><strong>¥56.50</strong></div>
+                  <ul>
+                    <li><span>午饭</span><span>¥28.00</span></li>
+                    <li><span>地铁</span><span>¥6.00</span></li>
+                    <li><span>水果</span><span>¥22.50</span></li>
+                  </ul>
+                  <div class="mini-bars"><i style="--share:28"></i><i style="--share:6"></i><i style="--share:22.5"></i></div>
+                </div>
+              </div>
             </div>
-            <div class="sheet-total"><small>今日摄入</small><strong>1,680</strong> <span>千卡</span></div>
-            <ul>
-              <li><span>早餐</span><span>420 千卡</span></li>
-              <li><span>午餐</span><span>730 千卡</span></li>
-              <li><span>晚餐</span><span>530 千卡</span></li>
-            </ul>
-            <div class="mini-bars"><i style="--share:420"></i><i style="--share:730"></i><i style="--share:530"></i></div>
-          </div>
-          <div class="sheet sheet-expense">
-            <div class="sheet-header">
-              <img class="app-ico" src="/apps/expense/icons/icon.svg?v=345ffaf3" width="38" height="38" alt="">
-              开支日记
-            </div>
-            <div class="sheet-total"><small>今日支出</small><strong>¥56.50</strong></div>
-            <ul>
-              <li><span>午饭</span><span>¥28.00</span></li>
-              <li><span>地铁</span><span>¥6.00</span></li>
-              <li><span>水果</span><span>¥22.50</span></li>
-            </ul>
-            <div class="mini-bars"><i style="--share:28"></i><i style="--share:6"></i><i style="--share:22.5"></i></div>
           </div>
         </div>
         <figcaption>
