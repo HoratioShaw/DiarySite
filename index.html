@@ -367,17 +367,21 @@
   summary .ico { transition: transform 270ms var(--ease); }
   details[open] > summary .ico { transform: rotate(90deg); }
   .notes summary { padding-inline: clamp(1rem, 3vw, 1.75rem); font-size: .875rem; }
+  /* 底部留白算入折叠区高度，避免外边距在动画结束时跳出。 */
+  .log-content { padding: 0 clamp(1rem, 3vw, 1.75rem) 1rem; }
   .log-body {
-    margin: 0 clamp(1rem, 3vw, 1.75rem) 1rem;
     max-height: 15rem;
     overflow: auto;
     overflow-wrap: anywhere;
     color: var(--muted);
     font-size: .875rem;
   }
-  .log-body p { color: var(--ink); font-weight: 650; }
-  .log-body p:not(:first-child) { margin-top: .625rem; }
-  .log-body ul { margin: .25rem 0; padding-left: 1.25rem; }
+  .log-body :where(h4, h5, h6) { margin: 0; color: var(--ink); font: inherit; font-weight: 750; }
+  .log-body :where(ul, ol) { margin: 0; padding-inline-start: 1.25rem; }
+  .log-body > * + * { margin-top: .5rem; }
+  .log-body li + li { margin-top: .25rem; }
+  .log-body a { color: var(--accent); text-underline-offset: .15em; }
+  .log-body code { padding: .1em .25em; border-radius: .25rem; background: var(--canvas); color: var(--ink); }
   @supports (interpolate-size: allow-keywords) and selector(::details-content) {
     details { interpolate-size: allow-keywords; }
     details::details-content {
@@ -400,7 +404,7 @@
   .guide-intro p { margin-top: .65rem; max-width: 22em; }
   .questions details { border-bottom: 1px solid var(--line); }
   .questions summary { min-height: 3.5rem; }
-  .questions p { max-width: 42em; margin-bottom: 1rem; color: var(--muted); font-size: .9375rem; }
+  .questions p { max-width: 42em; padding-bottom: 1rem; color: var(--muted); font-size: .9375rem; }
   .site-footer {
     flex-wrap: wrap;
     padding-block: 1rem calc(1rem + env(safe-area-inset-bottom));
@@ -477,7 +481,7 @@
         <div class="hero-actions">
           <a class="button" id="hero-download" href="#downloads">
             <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
-            <span>选择日记下载</span>
+            <span>下载</span>
           </a>
           <span class="hero-platform">Android 安装包</span>
         </div>
@@ -601,7 +605,9 @@
     </div>
     <details class="notes" hidden>
       <summary>更新说明 <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-      <div class="log-body" role="region" tabindex="0"></div>
+      <div class="log-content">
+        <div class="log-body" role="region" tabindex="0"></div>
+      </div>
     </details>
   </template>
 
@@ -609,12 +615,11 @@
   (() => {
     const preview = document.querySelector('.preview');
     const heroDownload = document.querySelector('#hero-download');
-    const heroDownloadLabel = heroDownload.querySelector('span');
 
     function syncPreview() {
       const option = preview.querySelector('input:checked');
       heroDownload.setAttribute('href', `#${option.value}`);
-      heroDownloadLabel.textContent = `查看${option.labels[0].textContent}下载`;
+      heroDownload.setAttribute('aria-label', `下载${option.labels[0].textContent}`);
     }
     preview.addEventListener('change', syncPreview);
     window.addEventListener('pageshow', syncPreview);
@@ -675,28 +680,71 @@
       }
     }
 
-    function renderLog(body, log) {
-      body.replaceChildren();
-      body.scrollTop = 0;
-      let list;
-      for (const line of log.split('\n').map(line => line.trim()).filter(Boolean)) {
-        const item = /^[-·*]\s*/.exec(line);
-        if (item) {
-          if (!list) {
-            list = document.createElement('ul');
-            body.append(list);
+    // 只解析更新说明用到的 Markdown；来自清单的 HTML 始终按文本插入。
+    function appendLogText(parent, text) {
+      const inline = /`(?<code>[^`\n]+)`|\[(?<label>[^\]\n]+)\]\((?<url>[^\s)]+)\)|(?<bold>\*\*|__)(?<strong>[^\n]+?)\k<bold>|(?<italic>\*|_)(?<em>[^*_\n]+?)\k<italic>/g;
+      let offset = 0;
+      for (const match of text.matchAll(inline)) {
+        parent.append(text.slice(offset, match.index));
+        offset = match.index + match[0].length;
+        const { code, label, url, strong, em } = match.groups;
+        if (url) {
+          const link = document.createElement('a');
+          link.href = url;
+          if (!['https:', 'http:'].includes(link.protocol)) {
+            parent.append(match[0]);
+            continue;
           }
-          const entry = document.createElement('li');
-          entry.textContent = line.slice(item[0].length);
-          list.append(entry);
+          link.textContent = label;
+          parent.append(link);
         } else {
-          list = null;
-          const heading = document.createElement('p');
-          heading.textContent = line;
-          body.append(heading);
+          const format = document.createElement(code ? 'code' : strong ? 'strong' : 'em');
+          format.textContent = code ?? strong ?? em;
+          parent.append(format);
         }
       }
-      if (!body.hasChildNodes()) body.textContent = '暂无更新说明';
+      parent.append(text.slice(offset));
+    }
+
+    function renderLog(body, log) {
+      const content = document.createDocumentFragment();
+      let paragraph;
+      let list;
+      for (const raw of log.split(/\r?\n/)) {
+        const line = raw.trim();
+        const heading = /^(#{1,6})[ \t]+(.+)$/.exec(line);
+        const item = /^(?:[-+*][ \t]+|·[ \t]*|(\d{1,9})[.)][ \t]+)(.+)$/.exec(line);
+        if (!line || heading || item) paragraph = null;
+        if (!item) list = null;
+
+        if (item) {
+          const tag = item[1] ? 'ol' : 'ul';
+          if (list?.localName !== tag) {
+            list = document.createElement(tag);
+            if (tag === 'ol') list.start = Number(item[1]);
+            content.append(list);
+          }
+          const entry = document.createElement('li');
+          appendLogText(entry, item[2]);
+          list.append(entry);
+        } else if (heading) {
+          const level = Math.max(4, Math.min(heading[1].length + 2, 6));
+          const title = document.createElement(`h${level}`);
+          appendLogText(title, heading[2].replace(/[ \t]+#+$/, ''));
+          content.append(title);
+        } else if (line) {
+          if (!paragraph) {
+            paragraph = document.createElement('p');
+            content.append(paragraph);
+          } else {
+            paragraph.append('\n');
+          }
+          appendLogText(paragraph, line);
+        }
+      }
+      if (!content.hasChildNodes()) content.append('暂无更新说明');
+      body.replaceChildren(content);
+      body.scrollTop = 0;
     }
 
     document.querySelectorAll('[data-app]').forEach(card => {
